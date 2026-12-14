@@ -15,10 +15,20 @@
 }
 @media(max-width:360px){#stick{width:82px;height:82px}.center{max-width:calc(100vw - 209px);left:48%;bottom:10px}.prompt{padding:7px 5px}}
 .real img{min-height:100px}
+#tools{display:none}#gender button{flex-direction:column;gap:4px;padding:9px 3px}#gender svg{width:68px;height:78px;stroke:none}#gender small{font-size:12px;opacity:.85}
+@media (orientation:landscape) and (max-height:540px),(orientation:landscape) and (pointer:coarse){
+#hud{inset:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#tools{display:grid;position:absolute;top:0;right:0;z-index:4;width:44px;height:44px;background:#102e3282}
+#hud:not(.expanded)>:is(header,#actions,#task,#mapBtn,.center,#meter){display:none!important}
+#hud:not(.expanded) #stick{opacity:.65}
+#hud.expanded nav{margin-right:54px}#stick{display:grid;pointer-events:auto;touch-action:none;position:absolute;place-items:center;bottom:4px;left:0;background:#122f3545;border:1px solid #fff9;border-radius:50%;width:86px;height:86px}#nub{width:43px;height:43px;border-radius:50%;background:#ffffff80;border:1px solid #fff}
+#mapBtn{top:57px;right:2px;left:auto;width:65px;height:65px}.legend{display:none}#task{top:53px}.center{bottom:4px;left:44%}.prompt{font-size:13px;gap:5px;padding:9px 12px}.prompt b{font-size:14px}.prompt kbd{display:none}
+}
+@media(orientation:landscape) and (max-width:740px){.brand{display:none}header{justify-content:flex-end}.center{left:39%}.prompt{display:grid;justify-items:center;white-space:normal;max-width:27vw}.prompt svg{display:none}.prompt b{border:0;padding:0}#actions{display:grid;grid-template-columns:repeat(2,1fr)}#mapBtn{right:84px;top:57px}}
 </style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區"></canvas><div class="shade"></div>
-<div id="hud"><header><div class="brand"><svg viewBox="0 0 52 52"><path d="M26 6Q10 23 26 40Q42 23 26 6ZM26 41Q6 40 6 14Q14 16 19 22M26 41Q46 40 46 14Q38 16 33 22M8 26L1 24Q7 48 26 42Q45 48 51 24L44 26M15 47Q26 50 37 47"/></svg><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
-<nav><button class="status glass" id="people" aria-label="同行與聊天"><i class="dot" id="net"></i><span data-i="people"></span><span id="count">1 人</span></button><button class="round" id="audio" aria-label="開關環境音" title="環境音" data-i="mute"></button><button class="round" id="full" aria-label="全螢幕" title="全螢幕" data-i="expand"></button><button class="round" id="help" aria-label="操作說明" title="操作說明" data-i="help"></button></nav></header>
+<div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><svg viewBox="0 0 52 52"><path d="M26 6Q10 23 26 40Q42 23 26 6ZM26 41Q6 40 6 14Q14 16 19 22M26 41Q46 40 46 14Q38 16 33 22M8 26L1 24Q7 48 26 42Q45 48 51 24L44 26M15 47Q26 50 37 47"/></svg><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
+<nav><button class="status glass" id="people" aria-label="同行與聊天"><i class="dot" id="net"></i><span data-i="people"></span><span id="count">1 人</span></button><button class="round on" id="audio" aria-pressed="true" aria-label="開關環境音" title="關閉環境音" data-i="sound"></button><button class="round" id="full" aria-label="全螢幕" title="全螢幕" data-i="expand"></button><button class="round" id="help" aria-label="操作說明" title="操作說明" data-i="help"></button></nav></header>
 <button class="task" id="task"><span data-i="diamond"></span><span><span class="small" id="progress">參訪手札　0 / 11</span><strong id="mission">認識迎啟橋</strong></span></button>
 <button id="mapBtn" title="園區地圖 (M)" aria-label="開啟園區地圖"><canvas id="mini" width="320" height="320"></canvas><span class="tag" data-i="map"></span></button>
 <div class="center"><button class="prompt" id="guide"></button><div class="legend"><kbd>W A S D</kbd><span>移動</span><kbd>Shift</kbd><span>快走</span><span data-i="mouse"></span>拖曳視角</div></div>
@@ -301,21 +311,54 @@ exterior();bake();let outside=new T.Group();outside.add(...scene.children.slice(
 scene.add(new T.AmbientLight(0xfff6e4,.38));
 
 const outfits=['月白','松青','靛藍','赭紅'],colors=[0xf9f4dd,0x448879,0x3c5d83,0xac503e];
-function traveler(color=0){let root=new T.Group();scene.add(root);let coat=mat(colors[color]),skin=mat(0xe3aa82),hair=mat(0x271e1c),pants=mat(0x293745),bag=mat(0xa55c32),leather=mat(0x694028),collar=mat(0xdfad55);
+function traveler(color=0){let root=new T.Group();scene.add(root);let coat=mat(colors[color]),skin=mat(0xe3aa82),hair=mat(0x271e1c),pants=mat(0x293745),lapel=mat(0x293e58),silk=mat(0xfff9ec),collar=mat(0xdfad55);
 function part(parent,g,m,x,y,z,w,h,d){let o=mesh(g,m,parent);o.position.set(x,y,z);o.scale.set(w,h,d);return o}
 let limb=(p,g,m,x,y,z,w,h,d)=>part(p,g,m,x,y,z,w,h,d),ell=(...a)=>part(a[0],ball,...a.slice(1)),grp=(p,x,y,z)=>{let o=new T.Group();o.position.set(x,y,z);p.add(o);return o};
 let torso=grp(root,0,.91,0),legs=[],arms=[],knees=[];
-limb(torso,new T.CylinderGeometry(.197,.22,.51,16),coat,0,.194,0,1,1,.68);ell(torso,coat,0,.41,0,.237,.12,.152);ell(torso,skin,0,.536,0,.083,.12,.08);ell(torso,collar,0,.49,0,.161,.065,.143);
+const man=grp(torso,0,0,0),woman=grp(torso,0,0,0),skirt=grp(root,0,.908,0),trousers=[],heels=[];
+man.name='西裝';woman.name='收腰外套';skirt.name='長裙';
+limb(man,new T.CylinderGeometry(.21,.214,.55,20),coat,0,.172,0,1,1,.7);
+ell(man,coat,0,.404,0,.266,.119,.155);
+limb(woman,new T.CylinderGeometry(.2,.156,.30,20),coat,0,.315,0,1,1,.736);
+limb(woman,new T.CylinderGeometry(.156,.238,.24,20),coat,0,.05,0,1,1,.729);
+limb(woman,new T.CylinderGeometry(.164,.164,.034,20),lapel,0,.162,0,1,1,.748);
+ell(woman,coat,0,.416,0,.229,.104,.148);
+let cloth=new T.CylinderGeometry(.181,.295,.656,64,5);
+for(let j=0;j<cloth.attributes.position.count;j++){let a=cloth.attributes.position,x=a.getX(j),z=a.getZ(j),f=1+.037*cos(Math.atan2(x,z)*16)*(.5-a.getY(j));a.setX(j,x*f);a.setZ(j,z*f)}
+cloth.computeVertexNormals();limb(skirt,cloth,pants,0,-.328,0,1,1,.855);
+limb(skirt,new T.CylinderGeometry(.294,.296,.009,48),lapel,0,-.64,0,1,1,.866);
+ell(torso,skin,0,.536,0,.083,.12,.08);ell(torso,silk,0,.495,0,.145,.054,.133);
+ell(man,silk,0,.397,-.133,.095,.131,.026);
+ell(man,lapel,0,.315,-.16,.031,.158,.016);ell(man,lapel,0,.465,-.162,.032,.031,.018);
+ell(woman,collar,0,.454,-.151,.025,.028,.017);
+for(let i=0;i<3;i++)ell(man,collar,0,.138-i*.073,-.151,.009,.009,.006);
 ell(torso,skin,0,.71,-.025,.147,.185,.15);ell(torso,hair,0,.769,.007,.162,.179,.166);ell(torso,hair,0,.695,.076,.142,.133,.112);let bun=ell(torso,hair,0,.85,.158,.09,.092,.087);let ribbon=ell(torso,collar,0,.84,.119,.1,.068,.049);
 for(let s of [-1,1]){
 ell(torso,hair,s*.057,.716,-.162,.011,.014,.008);ell(torso,skin,s*.138,.688,-.019,.024,.04,.028);
-let hip=grp(root,s*.098,.87,0),knee=grp(hip,0,-.39,0);legs.push(hip);knees.push(knee);ell(hip,pants,0,-.191,0,.109,.267,.115);limb(knee,new T.CylinderGeometry(.098,.074,.34,12),pants,0,-.144,0,1,1,1);ell(knee,coat,0,-.322,0,.067,.062,.068);ell(knee,hair,0,-.399,-.046,.091,.074,.149);ell(knee,cream,0,-.438,-.051,.094,.038,.153);
-let arm=grp(torso,s*.228,.402,0);arms.push(arm);ell(arm,coat,s*.027,-.171,.006,.084,.253,.091);ell(arm,coat,s*.038,-.404,-.019,.067,.165,.071);ell(arm,skin,s*.04,-.57,-.043,.048,.09,.057);limb(arm,round,collar,s*.039,-.514,-.035,.059,.023,.062);
-ell(torso,leather,s*.141,.258,.057,.032,.272,.092);limb(torso,cube,leather,s*.103,.224,.274,.024,.301,.015);limb(torso,cube,gold,s*.103,.207,.286,.035,.043,.014)}
-limb(torso,cube,bag,0,.222,.188,.296,.348,.167);ell(torso,bag,0,.387,.189,.151,.058,.083);limb(torso,cube,leather,0,.324,.266,.298,.103,.026);limb(torso,cube,bag,0,.135,.279,.161,.099,.037);ell(torso,gold,0,.145,.301,.014,.014,.008);
+let hip=grp(root,s*.098,.87,0),knee=grp(hip,0,-.39,0);legs.push(hip);knees.push(knee);trousers.push(ell(hip,pants,0,-.191,0,.109,.267,.115),limb(knee,new T.CylinderGeometry(.098,.074,.34,12),pants,0,-.144,0,1,1,1));heels.push(ell(knee,skin,0,-.284,0,.051,.109,.055));ell(knee,hair,0,-.399,-.046,.091,.074,.149);ell(knee,cream,0,-.438,-.051,.094,.038,.153);
+let arm=grp(torso,s*.228,.402,0);arms.push(arm);ell(arm,coat,s*.027,-.171,.006,.084,.253,.091);ell(arm,coat,s*.038,-.404,-.019,.067,.165,.071);ell(arm,skin,s*.04,-.57,-.043,.048,.09,.057);limb(arm,round,silk,s*.039,-.514,-.035,.059,.023,.062);
+limb(man,cube,lapel,s*.091,.381,-.136,.069,.26,.025).rotation.z=-s*.47;
+ell(man,silk,s*.061,.461,-.14,.039,.072,.021).rotation.z=s*.49;
+limb(man,cube,lapel,s*.128,.062,-.112,.09,.023,.027).rotation.y=-s*.59;
+ell(woman,silk,s*.065,.436,-.137,.073,.037,.022).rotation.z=s*.31;
+ell(woman,hair,s*.12,.705,.065,.039,.144,.098);
+ell(woman,lapel,s*.054,.79,.201,.067,.031,.024).rotation.z=s*.34;
+ell(woman,collar,s*.059,.153,.124,.069,.022,.017).rotation.z=s*.27;
+}
+ell(woman,collar,0,.791,.225,.022,.022,.022);
+limb(woman,cube,collar,.012,.869,.19,.25,.011,.011).rotation.z=.36;
+ell(woman,collar,.13,.912,.19,.021,.021,.021);
+ell(man,hair,-.038,.868,-.051,.143,.085,.134).rotation.z=-.22;
 let contact=mesh(panel,shadowMat,root);contact.rotation.x=-pi/2;contact.position.y=.035;contact.scale.set(1.2,.96,1);
-let tie=ell(torso,pants,0,.367,-.144,.035,.13,.018),longHair=ell(torso,hair,0,.58,.12,.145,.143,.085),cut=ell(torso,hair,0,.872,-.041,.171,.081,.139);
-let walk=0,phase=0;return {root,coat,appearance(k){bun.visible=ribbon.visible=longHair.visible=k===1;tie.visible=cut.visible=k===0;torso.scale.x=k===1?.93:1.08;root.scale.y=k===1?.965:1.03},update(x,z,angle,speed,dt){walk+=(min(1,speed*.45)-walk)*min(dt*10,1);phase+=dt*(6+speed*1.3);root.position.set(x,ground(z)+.016,z);root.rotation.y+=Math.atan2(sin(angle-root.rotation.y),cos(angle-root.rotation.y))*min(1,dt*14);torso.position.y=.91+abs(sin(phase))*.046*walk;torso.rotation.y=.08*cos(phase)*walk;for(let i=0;i<2;i++){let a=phase+i*pi;legs[i].rotation.x=sin(a)*walk*.57;arms[i].rotation.x=-sin(a)*walk*.45+.07;knees[i].rotation.x=-max(0,cos(a))*.65*walk}}}}
+let walk=0,phase=0,kind=-1;return {root,coat,appearance(k){if(kind===k)return;kind=k;
+bun.visible=ribbon.visible=woman.visible=skirt.visible=k===1;man.visible=k===0;
+for(let o of trousers)o.visible=k===0;for(let o of heels)o.visible=k===1;
+torso.scale.x=k===1?.92:1.07;root.scale.y=k===1?.965:1.03},update(x,z,angle,speed,dt){walk+=(min(1,speed*.45)-walk)*min(dt*10,1);if(speed>.15){
+let hit=Math.floor((phase+pi*.5)/pi);
+phase+=dt*(4.15+.82*speed)*min(1,speed/1.2);
+if(root===me.root&&hit!==Math.floor((phase+pi*.5)/pi))footstep(z,speed,hit%2);
+}else if(walk<.05)phase=0;
+root.position.set(x,ground(z)+.016,z);root.rotation.y+=Math.atan2(sin(angle-root.rotation.y),cos(angle-root.rotation.y))*min(1,dt*14);torso.position.y=.91+abs(sin(phase))*.046*walk;torso.rotation.y=.08*cos(phase)*walk;for(let i=0;i<2;i++){let a=phase+i*pi;legs[i].rotation.x=sin(a)*walk*(kind?.335:.57);arms[i].rotation.x=-sin(a)*walk*.45+.07;knees[i].rotation.x=-max(0,cos(a))*(kind?.41:.65)*walk}skirt.rotation.x=sin(phase*2)*walk*.041;skirt.scale.z=1+.22*walk}}}
 let shadowMat=plain(0x14221b,{transparent:true,opacity:.48,depthWrite:false,map:tex(128,128,c=>{let g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'#fff');g.addColorStop(1,'#fff0');c.fillStyle=g;c.fillRect(0,0,128,128)})});
 const stops=[
 ['迎啟橋',66,'迎啟橋橫跨蓮花池，橋身蜿蜒，走到中央可以看見紅褐、深灰兩色拼成太極圖。面向母殿，厚德樓在橋的左側。','橋心鋪面是什麼圖案？',['太極','八卦'],0,'out','bridge'],
@@ -331,7 +374,7 @@ const stops=[
 ['老母殿',-8.6,'圓形禮拜空間的中央為法壇，白色蓮座上方是天心金蓮。六層穹頂環列 10,800 盞彌勒慈光。請保持肅靜。','彌勒慈光分布在幾層穹頂？',['六層','三層'],0,'upper','temple']
 ];
 const optional={family:['親子故事館','一樓左側。木作共讀踏階和彩色書牆圍出孩子的閱讀空間。'],lounge:['講師休息室','一樓右側。落地窗引入綠景，提供接待與會談空間。']};
-let extra='',pos={x:bridgeX(66),z:66},yaw=0,pitch=.026,face=0,fp=false,auto=false,held=new Set(),axis=[0,0],walkSpeed=0,routeState=-1,lastTip,visited=new Set(),name='旅人'+Math.floor(rr(100,999)),suit=0,styleId=0;
+let extra='',pos={x:bridgeX(66),z:66},yaw=0,pitch=.026,face=0,fp=false,auto=false,held=new Set(),axis=[0,0],walkSpeed=0,routeState=-1,lastTip,visited=new Set(),name='旅人'+Math.floor(rr(100,999)),suit=2,styleId=0;
 try{let d=JSON.parse(localStorage.getItem('andong-2'));if(d){name=d.name;suit=d.suit;styleId=d.styleId===1?1:0;visited=new Set(d.visited)}}catch{}
 function save(){try{localStorage.setItem('andong-2',JSON.stringify({name,suit,styleId,visited:[...visited]}))}catch{}}
 let me=traveler(suit);me.appearance(styleId);
@@ -416,7 +459,8 @@ if(!auto&&!modal.open&&zone==='out'&&pos.z<4.25&&abs(pos.x)<1.8){jump(4)}
 function changeView(){fp=!fp;toast(fp?'第一人稱視角':'第三人稱視角');$('camera').firstElementChild.classList.toggle('on',fp)}
 let drag=null;const view=$('view');
 view.onpointerdown=e=>{drag=[e.clientX,e.clientY,e.pointerId];view.setPointerCapture(e.pointerId)};
-view.onpointermove=e=>{if(!drag||drag[2]!==e.pointerId)return;let k=e.pointerType==='touch'?.0055:.004;yaw-=(e.clientX-drag[0])*k;pitch=clamp(pitch+(e.clientY-drag[1])*k,-1.11,1.46);drag=[e.clientX,e.clientY,e.pointerId];if(auto)stopAuto()};
+view.onpointermove=e=>{if(!drag||drag[2]!==e.pointerId)return;const direction=e.pointerType==='touch' ? .0055 : -.004;
+yaw+=(e.clientX-drag[0])*direction;pitch=clamp(pitch-(e.clientY-drag[1])*direction,-1.11,1.46);drag=[e.clientX,e.clientY,e.pointerId];if(auto)stopAuto()};
 view.onlostpointercapture=()=>drag=null;view.onwheel=e=>{pitch=clamp(pitch-e.deltaY*.0011,-1.11,1.46)};
 const stick=$('stick');function stickMove(e){let r=stick.getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2,k=max(r.width*.33,Math.hypot(x,y));axis=[x/k,y/k];$('nub').style.transform='translate('+axis[0]*30+'px,'+axis[1]*30+'px)'}
 stick.onpointerdown=e=>{stopAuto();stick.setPointerCapture(e.pointerId);stickMove(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))stickMove(e)};stick.onlostpointercapture=()=>{axis=[0,0];$('nub').style.transform=''};
@@ -456,16 +500,52 @@ answers.forEach((s,j)=>button(s,e=>{if(j!==correct){e.currentTarget.textContent=
 let autoStop=null;
 $('task').onclick=$('mapBtn').onclick=map;$('guide').onclick=guide;$('home').onclick=()=>{jump(0);fp=false;$('camera').firstElementChild.classList.remove('on')};$('camera').onclick=changeView;$('auto').onclick=()=>{autoStop=null;toggleAuto()};
 $('help').onclick=()=>{
-show('操作說明','<div id="settings"></div>'+'<p>用 WASD 或左下搖桿移動。拖曳畫面或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，E 開啟本站導覽，區網版按 C 與同行者聊天，R 返回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。用地圖切換樓層。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。導覽採教材摘要及裝置語音。</p>');
+show('操作說明','<div id="settings"></div>'+'<p>用 WASD 或左下搖桿移動。手機往上滑抬頭、往下滑低頭，往左右滑就向該方向轉。電腦可用滑鼠拖曳或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，E 開啟本站導覽，區網版按 C 與同行者聊天，R 返回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。用地圖切換樓層。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。導覽採教材摘要及裝置語音。</p>');
 let settings=$('settings');
 button('畫質　'+(lite?'省電流暢':'自動調整')+'<em>切換</em>',()=>{tune(lite?'auto':'eco');hide();toast(lite?'已切換省電流暢':'已恢復自動畫質')},'item',settings);
 button((displayFPS?'隱藏':'顯示')+'即時幀率'+(fpsSample?'　'+fpsSample+' FPS':''),()=>{displayFPS=!displayFPS;$('meter').hidden=!displayFPS;hide()},'item',settings)
 };
-$('avatar').onclick=()=>{show('我的角色','<label>同行暱稱<input id="nick" maxlength="12" autocomplete="off"></label><p>角色</p><div class="row" id="gender"></div><p>外套顏色</p>');$('nick').value=name;let sel=suit,kind=styleId;['男 (乾道)','女 (坤道)'].forEach((title,i)=>button(title,e=>{kind=i;$('gender').querySelectorAll('button').forEach(n=>n.classList.remove('active'));e.currentTarget.classList.add('active')},'item'+(kind===i?' active':''),$('gender')));outfits.forEach((s,i)=>button('<span style="border:1px solid #fff4;background:#'+colors[i].toString(16)+';border-radius:50%;width:19px;height:19px"></span>'+s,e=>{sel=i;body.querySelectorAll(':scope > .item').forEach(n=>n.classList.remove('active'));e.currentTarget.classList.add('active')},'item'+(i===sel?' active':'')));button('套用角色',()=>{name=$('nick').value.trim().slice(0,12)||name;styleId=kind;me.appearance(kind);suit=sel;me.coat.color.set(colors[sel]);save();hide();toast((kind?'坤道':'乾道')+' · '+outfits[suit]+' 外套')},'primary')};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('目前瀏覽器不支援全螢幕')}};
-let audioCtx,volume,sound=false;
-$('audio').onclick=async()=>{try{if(!audioCtx){let a=audioCtx=new AudioContext(),buf=a.createBuffer(1,a.sampleRate*5,a.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=2*Math.random()-1;let noise=a.createBufferSource(),filter=a.createBiquadFilter();noise.buffer=buf;noise.loop=true;filter.type='lowpass';filter.frequency.value=1500;volume=a.createGain();volume.gain.value=.01;noise.connect(filter).connect(volume).connect(a.destination);noise.start();setInterval(()=>{if(!sound||station()>1||document.hidden)return;let b=a.createOscillator(),g=a.createGain(),t=a.currentTime;b.frequency.setValueAtTime(rr(1700,2200),t);b.frequency.exponentialRampToValueAtTime(3200,t+.18);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.018,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.22);b.connect(g).connect(a.destination);b.start(t);b.stop(t+.24)},7200)}
-sound=!sound;if(sound)await audioCtx.resume();else await audioCtx.suspend();$('audio').innerHTML=icon(sound?'sound':'mute');$('audio').classList.toggle('on',sound);toast(sound?'已開啟山林與流水聲':'已關閉環境音')}catch{toast('此裝置無法播放環境音')}}
+let audioCtx,volume,sound=true;
+function prepareSound(){
+ if(volume)return;
+ let Constructor=window.AudioContext||window.webkitAudioContext;
+ if(!Constructor)return;
+ let a=audioCtx??=new Constructor();
+ let buf=a.createBuffer(1,a.sampleRate*5,a.sampleRate),ch=buf.getChannelData(0);
+ for(let i=0;i<ch.length;i++)ch[i]=2*Math.random()-1;
+ let noise=a.createBufferSource(),filter=a.createBiquadFilter();
+ noise.buffer=buf;noise.loop=true;filter.type='lowpass';filter.frequency.value=1500;
+ volume=a.createGain();volume.gain.value=.01;noise.connect(filter).connect(volume).connect(a.destination);noise.start();
+ setInterval(()=>{
+ if(!sound||a.state!=='running'||zone!=='out'||station()>1||document.hidden)return;
+ let b=a.createOscillator(),g=a.createGain(),t=a.currentTime;b.frequency.setValueAtTime(rr(1700,2200),t);b.frequency.exponentialRampToValueAtTime(3200,t+.18);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.018,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.22);b.connect(g).connect(a.destination);b.start(t);b.stop(t+.24)
+ },7200)
+}
+const audioButton=$('audio');
+function soundUI(){
+ audioButton.innerHTML=icon(sound?'sound':'mute');
+ audioButton.classList.toggle('on',sound);
+ audioButton.setAttribute('aria-pressed',String(sound));
+ audioButton.title=sound?'關閉環境音':'開啟環境音'
+}
+function unlockSound(e){
+ if(!sound||document.hidden||audioCtx?.state==='running'||audioButton.contains(e.target))return;
+ try{prepareSound();if(audioCtx)audioCtx.resume().catch(()=>{})}catch{}
+}
+for(const ev of ['pointerdown','pointerup','touchend','keydown','click'])window.addEventListener(ev,unlockSound,{capture:true,passive:true});
+audioButton.onclick=()=>{
+ sound=!sound;soundUI();
+ try{
+ if(sound){prepareSound();if(!audioCtx)throw Error();audioCtx.resume().catch(()=>toast('請再點一下畫面啟動環境音'))}
+ else if(audioCtx)audioCtx.suspend().catch(()=>{});
+ toast(sound?'已開啟環境音與腳步聲':'已關閉環境音與腳步聲')
+ }catch{sound=false;soundUI();toast('此裝置無法播放環境音')}
+};
+window.addEventListener('pagehide',()=>{if(audioCtx)audioCtx.suspend().catch(()=>{})});
+window.addEventListener('pageshow',()=>{if(sound&&audioCtx)audioCtx.resume().catch(()=>{})});
+try{prepareSound()}catch{}
+soundUI();
 let mc=$('mini').getContext('2d');
 function mini(){let c=mc;c.fillStyle='#264c44';c.fillRect(0,0,320,320);c.save();c.translate(160,158);let scale=zone==='out'?2.04:zone==='upper'?4:zone==='hall'?5:zone==='conference'?8:15;c.scale(scale,scale);c.translate(0,zone==='out'?-23:zone==='upper'?19:0);
 function circle(x,y,r,col){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=col;c.fill()}
@@ -479,6 +559,55 @@ for(let [,z,,,,,n] of stops)if(n===zone)circle(bridgeX(z),z,1.33,'#fff3bf')
 for(let p of peers.values())if(p.zone===zone)circle(p.x,p.z,6/scale,'#ff9d56');c.translate(pos.x,pos.z);c.scale(2/scale,2/scale);c.rotate(yaw);c.fillStyle='#fff';c.shadowColor='#071d23';c.shadowBlur=6;c.beginPath();c.moveTo(0,-9);c.lineTo(6,6);c.lineTo(0,3.5);c.lineTo(-6,6);c.fill();c.restore();c.fillStyle='#fff8dd';c.font='bold 23px serif';c.fillText('N',151,31)}
 
 
+// Footfalls are short local audio samples, triggered by the walking cycle.
+const footSamples=new Map();
+function footBuffer(type,side){
+ const key=type+side;if(footSamples.has(key))return footSamples.get(key);
+ let rate=audioCtx.sampleRate,n=Math.floor(rate*.32),buf=audioCtx.createBuffer(1,n,rate),a=buf.getChannelData(0),wooden=type==='wood',low=0,band=0,prev=0;
+ let f=(wooden?124:86)*(side?1.038:.974);
+ for(let i=0;i<n;i++){
+  let t=i/rate,v=Math.random()*2-1;
+  low+=(v-low)*.049;band+=(v-band)*.31;
+  let hit=(1-Math.exp(-t*1400))*Math.exp(-t*32);
+  let toe=max(0,t-.069),scuff=(1-Math.exp(-toe*230))*Math.exp(-toe*33);
+  let body=sin(tau*f*t+.63*(1-Math.exp(-t*88)))+.34*sin(tau*2.23*f*t);
+  let clack=(wooden?.35:.68)*(band-low)+.084*(v-prev);
+  a[i]=.62*(hit*(body*.52+low*1.16+clack)+scuff*(clack*.63+low*.84+sin(tau*f*toe)*.24));
+  if(wooden)a[i]+=.084*sin(tau*291*t)*Math.exp(-t*19);prev=v
+ }
+ footSamples.set(key,buf);return buf;
+}
+function footstep(z,speed,side){
+ if(!sound||!volume||audioCtx?.state!=='running'||document.hidden||modal.open||speed<.15)return;
+ let type=(zone==='out'&&z>=26)||['culture','museum','family'].includes(zone)?'wood':'stone';
+ let a=audioCtx,source=a.createBufferSource(),gain=a.createGain();
+ source.buffer=footBuffer(type,side);source.playbackRate.value=.98+Math.random()*.045+(speed>4?.052:0);
+ gain.gain.value=(zone==='upper'?.115:.235)*clamp(.57+speed*.14,.62,1.38);
+ source.connect(gain);
+ if(a.createStereoPanner){let pan=a.createStereoPanner();pan.pan.value=side?.134:-.134;gain.connect(pan).connect(a.destination)}else gain.connect(a.destination);
+ source.start()
+}
+const landscape=matchMedia('(orientation: landscape) and (max-height: 540px), (orientation: landscape) and (pointer: coarse)');
+let expanded=false;
+function displayTools(open){
+ expanded=open;$('hud').classList.toggle('expanded',open);
+ $('tools').setAttribute('aria-expanded',String(open));$('tools').setAttribute('aria-label',open?'收起工具列':'顯示工具列');
+ $('tools').innerHTML='<svg viewBox="0 0 24 24"><path d="'+(open?'M6 6l12 12M18 6L6 18':'M4 6h16M4 12h16M4 18h16')+'"/></svg>'
+}
+$('tools').onclick=()=>displayTools(!expanded);
+if(landscape.addEventListener)landscape.addEventListener('change',()=>displayTools(false));else landscape.addListener?.(()=>displayTools(false));
+function portrait(f,c){
+return '<svg viewBox="0 0 68 88" aria-hidden="true"><ellipse fill="#061d2733" cx="34" cy="85" rx="23" ry="3"/><path fill="#14212e" d="M24 77h7v8H20q0-4 4-4ZM44 77h-7v8h11q0-4-4-4Z"/><path fill="#29374b" d="'+(f?'M23 43h22l6 35H17Z':'M20 42h28l-3 38h-9l-2-28-2 28h-9Z')+'"/><path fill="#e7b08a" d="M13 48h6v10h-6zM49 48h6v10h-6Z"/><path fill="#'+colors[c].toString(16)+'" d="'+(f?'M23 26l11-3 11 3 9 6 2 20-7 1-4-17-1 4 3 12H21l3-12-1-4-4 17-7-1 2-20Z':'M14 29l20-6 20 6 3 23h-8l-2-17 1 19H20l1-19-2 17h-8Z')+'"/><path fill="#fff" d="M25 25h18l-9 15Z"/><path fill="#1b304a" d="'+(f?'M23 40h22v3H23Z':'M32 28h4l1 13-3 4-3-4ZM25 25l7 17-10-11 2-1-3-2ZM43 25l-7 17 10-11-2-1 3-2Z')+'"/><ellipse fill="#342622" cx="34" cy="15" rx="11" ry="12"/>'+(f?'<circle fill="#362622" cx="34" cy="6" r="6"/><path stroke="#c38d49" stroke-width="2" d="M25 9l19-5"/><circle cx="45" cy="4" r="2" fill="#efc67e"/><circle cx="34" cy="32" r="2" fill="#dea944"/>':'')+'<path fill="#edbd96" d="M25 15q5 0 11-6 2 5 7 6c0 15-18 15-18 0"/><path stroke="#432a21" stroke-width="1.5" d="M30 16v1m8-1v1m-6 4q2 1 4 0"/></svg>'
+}
+$('avatar').onclick=()=>{
+ show('我的角色','<label>同行暱稱<input id="nick" maxlength="12" autocomplete="off"></label><div class="row" id="gender"></div><p>外套顏色</p><div class="row" id="palette"></div>');
+ $('nick').value=name;let kind=styleId,chosen=[2,0];chosen[kind]=suit;
+ let options=['男 (乾道)','女 (坤道)'].map((title,i)=>button('',()=>{kind=i;paint()},'item',$('gender')));
+ let palette=outfits.map((s,i)=>{let b=button('<span style="border:1px solid #fff4;background:#'+colors[i].toString(16)+';border-radius:50%;width:17px;height:17px"></span>'+s,()=>{chosen[kind]=i;paint()},'item',$('palette'));b.style.cssText='width:46%;margin:0;flex:auto';return b});
+ function paint(){options.forEach((b,i)=>{b.innerHTML=portrait(i,chosen[i])+(i?'女 (坤道)':'男 (乾道)')+'<small>'+(i?'盤髮・收腰長裙':'短髮・西裝長褲')+'</small>';b.classList.toggle('active',i===kind);b.setAttribute('aria-pressed',String(i===kind))});palette.forEach((b,i)=>b.classList.toggle('active',chosen[kind]===i))}
+ paint();button('套用角色',()=>{name=$('nick').value.trim().slice(0,12)||name;styleId=kind;me.appearance(kind);suit=chosen[kind];me.coat.color.set(colors[suit]);save();hide();toast((kind?'坤道':'乾道')+' · '+outfits[suit]+' 外套')},'primary')
+};
+
 let id=crypto.getRandomValues(new Uint32Array(4)).join('-'),peers=new Map(),messages=[],message='',sent=0,room=new URLSearchParams(location.search).get('room')||'mountain',network='連線中',single=location.hostname.endsWith('github.io'),local=single||location.protocol==='file:',channel;
 room=room.replace(/[^a-zA-Z0-9_-]/g,'').slice(0,36)||'mountain';
 function line(name,msg){messages.push(name+'　'+msg);messages=messages.slice(-30);let log=$('roomlog');if(log){let p=document.createElement('div');p.textContent=messages.at(-1);log.append(p);log.scrollTop=log.scrollHeight}}
@@ -488,20 +617,125 @@ p.player.appearance(o.styleId===1?1:0);p.zone=o.zone||"out";p.player.coat.color.
 Object.assign(p,{name:o.name,tx:o.x,tz:o.z,face:o.face,seen:Date.now()})}
 function packet(){return {id,room,x:pos.x,z:pos.z,face,name,suit,styleId,zone,message:Date.now()-sent<13000?message:'',sent}}
 function refresh(){for(let [k,p] of peers)if(Date.now()-p.seen>6000){scene.remove(p.player.root);p.tag.material.map?.dispose();p.tag.material.dispose();p.player.coat.dispose();peers.delete(k)}
-$('count').textContent=single?'單人':(peers.size+1)+' 人';$('net').className='dot'+(network==='已連線'||peers.size?' online':'');let el=$('network');if(el)el.textContent=network+' · '+(1+peers.size)+' 人　'+[name,...[...peers.values()].map(p=>p.name)].join('、')}
+$('count').textContent=single&&!session?'多人':(peers.size+1)+' 人';$('net').className='dot'+(network==='已連線'||network==='房主'||peers.size?' online':'');let el=$('network');if(el)el.textContent=network+' · '+(1+peers.size)+' 人　'+[name,...[...peers.values()].map(p=>p.name)].join('、')}
 function broadcast(){try{channel?.postMessage(packet())}catch{}}
 let inFlight=false;
-async function sync(){if(document.hidden||inFlight)return;inFlight=true;let ms=350;
+async function sync(){if(single){refresh();setTimeout(sync,500);return}if(document.hidden||inFlight)return;inFlight=true;let ms=350;
 try{if(!local){let r=await fetch('/api/walk'+location.search,{method:'POST',body:JSON.stringify(packet()),headers:{'content-type':'application/json'},signal:AbortSignal.timeout(4400)});if(!r.ok)throw Error();let data=await r.json();data.forEach(receive);network='已連線';ms=walkSpeed||peers.size?330:1400}
-else{network=single?'單人試玩':'本機分頁模式';if(!single)broadcast()}}
+else{network='本機分頁模式';if(!single)broadcast()}}
 catch{network='伺服器未連線，使用本機分頁';broadcast();ms=3000}
 finally{inFlight=false;refresh();setTimeout(sync,ms)}}
 try{if(!single)channel=new BroadcastChannel('andong-'+room);if(channel)channel.onmessage=e=>receive(e.data)}catch{}
-$('people').onclick=()=>{show('同行旅人','<p id="network"></p><p class="muted">'+(single?'公開試玩版支援單人探索。跨裝置同行請使用區網版。':local?'在同一瀏覽器再開啟一個遊戲分頁即可測試同行。跨裝置需要連線版。':'同一房間的旅人可互相看見、傳送短訊。僅限有權開啟此頁面的人加入。')+'</p><div id="roomlog"></div><form id="chat"><input aria-label="訊息" placeholder="向同行者問好" maxlength="80" required><button class="primary">送出</button></form>');if(single)$('chat').style.display='none';refresh();for(let s of messages){let p=document.createElement('div');p.textContent=s;$('roomlog').append(p)}$('chat').onsubmit=e=>{e.preventDefault();let input=e.target.elements[0];if(!input.value.trim())return;message=input.value.trim();sent=Date.now();line(name,message);broadcast();input.value=''};if(!local)button('複製同行網址',async e=>{let target=e.currentTarget;try{await navigator.clipboard.writeText(location.href);target.textContent='已複製'}catch{let i=document.createElement('input');i.value=location.href;body.append(i);i.select()}})};
+$('people').onclick=()=>{show('同行旅人','<p id="network"></p><p class="muted">'+(local?'在同一瀏覽器再開啟一個遊戲分頁即可測試同行。跨裝置需要連線版。':'同一房間的旅人可互相看見、傳送短訊。僅限有權開啟此頁面的人加入。')+'</p><div id="roomlog"></div><form id="chat"><input aria-label="訊息" placeholder="向同行者問好" maxlength="80" required><button class="primary">送出</button></form>');if(single)$('chat').style.display='none';refresh();for(let s of messages){let p=document.createElement('div');p.textContent=s;$('roomlog').append(p)}$('chat').onsubmit=e=>{e.preventDefault();let input=e.target.elements[0];if(!input.value.trim())return;message=input.value.trim();sent=Date.now();line(name,message);broadcast();input.value=''};if(!local)button('複製同行網址',async e=>{let target=e.currentTarget;try{await navigator.clipboard.writeText(location.href);target.textContent='已複製'}catch{let i=document.createElement('input');i.value=location.href;body.append(i);i.select()}})};
 function movePeers(dt){for(let p of peers.values()){p.player.root.visible=p.zone===zone;if(!p.player.root.visible)continue;let dx=p.tx-p.x,dz=p.tz-p.z,k=1-Math.exp(-dt*7);p.x+=dx*k;p.z+=dz*k;p.player.update(p.x,p.z,p.face,Math.hypot(dx,dz)*6,dt)}}
 let last=0,frame=0;
 function run(now){if(frame&&now-last<(modal.open?120:mobile||lite?31:0)){requestAnimationFrame(run);return}if(frame)track(now-last);let dt=min(.066,(now-last)/1000);last=now;tick(dt);if(auto&&autoStop!==null&&station()===autoStop&&pos.z<=stops[autoStop][1]+.1){stopAuto();autoStop=null;guide()}movePeers(dt);if(frame%(lite?8:4)===0)mini();
-if(sound)volume.gain.setTargetAtTime(.004+.23*Math.exp(-abs(pos.z-18)/10),audioCtx.currentTime,.2);
+if(sound&&volume&&audioCtx?.state==="running")volume.gain.setTargetAtTime(.004+.23*Math.exp(-abs(pos.z-18)/10),audioCtx.currentTime,.2);
 if(zone==="out"&&(!lite||frame%2===0))animateWater(lite?dt*2:dt,now/1000);if(!mobile&&zone==="out"&&pos.z>9&&frame%(lite?12:3)===0)reflect();renderer.render(scene,cam);if(!frame){$('loader').hidden=true;renderer.domElement?.focus();setTimeout(sync,0)}frame++;requestAnimationFrame(run)}
-$('loading').textContent='正在繪製迎啟橋…';if(single){$('people').setAttribute('aria-label','單人試玩說明');$('count').textContent='單人'}updateTask();requestAnimationFrame(run);
+$('loading').textContent='正在繪製迎啟橋…';updateTask();requestAnimationFrame(run);
+
+let session=null,reason='',invite=()=>/^#join=([a-f0-9]{32})$/.exec(location.hash||'')?.[1];
+function drop(k){
+ let p=peers.get(k);if(!p)return;
+ scene.remove(p.player.root);p.tag.material.map?.dispose();p.tag.material.dispose();p.player.coat.dispose();peers.delete(k)
+}
+function clean(o,key){
+ if(!o||![o.x,o.z,o.face].every(Number.isFinite)||abs(o.x)>40||abs(o.z)>90||abs(o.face)>1e6||![0,1,2,3].includes(o.suit)||typeof o.name!=='string'||!['out','upper','hall','family','lounge','culture','heritage','museum','conference'].includes(o.zone))return null;
+ return {id:key,name:o.name.slice(0,12)||'旅人',styleId:o.styleId===1?1:0,zone:o.zone,x:o.x,z:o.z,face:o.face,suit:o.suit,message:typeof o.message==='string'?o.message.slice(0,80):'',sent:Number.isFinite(o.sent)?o.sent:0}
+}
+function redrawRoom(){refresh();if(modal.open&&$('wanRoom'))openRoom();else toast(reason||network)}
+function leaveRoom(error=''){
+ let s=session;session=null;reason=error;network='單人探索';
+ if(s){clearTimeout(s.deadline);clearInterval(s.loop);s.peer?.destroy()}
+ for(let k of peers.keys())drop(k);message='';sent=0;messages=[];
+ if(!error&&invite())history.replaceState(null,'',location.pathname+location.search);
+ redrawRoom()
+}
+function libraryPeer(){
+ if(window.Peer)return Promise.resolve(window.Peer);
+ return new Promise((ok,no)=>{
+ let urls=['https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js'];
+ function load(){if(!urls.length)return no();let script=document.createElement('script');script.src=urls.shift();script.referrerPolicy='no-referrer';let timer=setTimeout(next,5000);
+ function next(){clearTimeout(timer);script.onerror=script.onload=null;script.remove();if(window.Peer)ok(window.Peer);else load()}
+ script.onload=script.onerror=next;document.head.append(script)}
+ load()})
+}
+function safeSend(c,data){try{if(c.open&&!(c.dataChannel?.bufferedAmount>16000))c.send(data)}catch{}}
+function nearFriend(p){
+ stopAuto();relocate(p.zone,p.z);pos.x=p.x;
+ for(let dx of [.88,-.88,.43,-.43])if(canGo(p.x+dx,p.z)){pos.x=p.x+dx;break}
+ if(modal.open)hide();toast('已抵達同行者身旁')
+}
+async function startRoom(code){
+ if(session)return;
+ let host=!code,token=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(n=>n.toString(16).padStart(2,'0')).join('');
+ let s=session={host,key:code||token(),guests:new Map(),ready:false},active=()=>s===session;
+ reason='';network=host?'建立房間中…':'連線至房主…';openRoom();
+ let fail=msg=>{if(active())leaveRoom(msg)};
+ s.deadline=setTimeout(()=>fail('等待連線逾時。請確認房主在線，或換個網路再試。'),23000);
+ function ready(){s.ready=true;clearTimeout(s.deadline);network=host?'房主':'已連線';redrawRoom()}
+ function send(){
+ if(!active()||!s.ready)return;
+ if(!host){if(Date.now()-s.seen>16000)return fail('與房主失去連線，請重新加入。');safeSend(s.conn,packet());return}
+ for(let [k,g] of s.guests){
+ if(Date.now()-g.seen>16000){s.guests.delete(k);drop(k);g.c.close();continue}
+ let list=[{...packet(),id:'host'}];for(let [a,v] of s.guests)if(a!==k&&v.data)list.push(v.data);
+ safeSend(g.c,{list})
+ }}
+ try{
+ let PeerClass=await libraryPeer();if(!active())return;
+ let peer=s.peer=new PeerClass('andong-'+(host?s.key:token()),{secure:true,debug:0});
+ s.loop=setInterval(send,150);
+ peer.on('error',e=>{
+ if(!active())return;
+ if(host&&s.ready&&['webrtc','peer-unavailable','connection-closed'].includes(e.type))return;
+ fail(e.type==='peer-unavailable'?'找不到房主，請確認邀請連結或請房主重新開房。':'無法連上配對服務，請改用 Safari 或 Chrome，或切換網路再試。')});
+ peer.on('disconnected',()=>{if(active()&&host)try{peer.reconnect()}catch{fail('配對中斷，請重新建立房間。')}});
+ peer.on('connection',c=>{
+ if(!active()||!host||s.guests.size>=5||c.serialization!=='json'){c.close();return}
+ let key=token(),g={c,seen:Date.now()};s.guests.set(key,g);
+ c.on('data',o=>{if(!active()||!s.guests.has(key))return;let v=clean(o,key);if(!v)return;g.seen=Date.now();g.data=v;receive(v)});
+ let end=()=>{if(active()){s.guests.delete(key);drop(key);refresh()}};c.on('close',end);c.on('error',end);
+ });
+ peer.on('open',()=>{
+ if(!active()||s.ready||s.conn)return;
+ if(host){ready();return}
+ let c=s.conn=peer.connect('andong-'+s.key,{reliable:true,serialization:'json'});
+ c.on('data',data=>{
+ if(!active()||!Array.isArray(data?.list)||data.list.length<1||data.list.length>5)return;
+ let list=data.list.map((o,i)=>clean(o,i?'guest'+i:'host'));if(list.some(o=>!o))return;
+ for(let i=1;i<list.length;i++){let key=data.list[i].id;if(typeof key!=='string'||!/^[a-f0-9]{32}$/.test(key))return;list[i].id=key}
+ let ids=new Set(list.map(o=>o.id));for(let k of peers.keys())if(!ids.has(k))drop(k);
+ s.seen=Date.now();list.forEach(receive);if(!s.ready){ready();nearFriend(list[0]);send()}
+ });
+ c.on('error',()=>fail('無法直連房主，請更換網路再試。'));c.on('close',()=>fail('房間已關閉、已滿或網路中斷。'))
+ });
+ }catch{fail('無法啟用多人連線，請確認網路或使用支援 WebRTC 的瀏覽器。')}
+}
+function openRoom(){
+ let s=session,code=invite();
+ show('多人同行','<div id="wanRoom"></div><p id="network"></p>');refresh();
+ if(!s){
+ if(reason){let msg=document.createElement('p');msg.textContent=reason;body.append(msg)}
+ let info=document.createElement('p');info.className='muted';info.textContent='最多 6 人，可跨網路同行。房主須保持遊戲在前景。PeerJS Cloud 協助配對，連線對象可能得知你的 IP。暱稱、造型、遊戲位置與留言會分享給房內成員。請只和信任的朋友連線。';body.append(info);
+ if(code)button('加入朋友的房間',()=>startRoom(code),'primary');
+ button('建立房間',()=>{if(code)history.replaceState(null,'',location.pathname+location.search);startRoom()},code?'item':'primary');
+ button('單人探索',()=>{if(code)history.replaceState(null,'',location.pathname+location.search);hide()});return
+ }
+ if(!s.ready){button('取消連線',()=>leaveRoom());return}
+ let info=document.createElement('div');info.className='muted';info.textContent=s.host?'房主離開即結束。請保持遊戲開啟，僅邀請信任的朋友。':'房主離開時，房間會關閉。';body.append(info);
+ if(s.host){
+ let link=document.createElement('input');link.readOnly=true;link.setAttribute('aria-label','邀請連結');link.value=location.href.split('#')[0]+'#join='+s.key;link.onclick=()=>link.select();body.append(link);
+ button('複製邀請連結',async e=>{let el=e.currentTarget;try{await navigator.clipboard.writeText(link.value);el.textContent='已複製，可貼到 LINE'}catch{link.focus();link.select();el.textContent='請長按上方連結複製'}},'primary')
+ }else button('到房主身旁',()=>{let p=peers.get('host');if(p)nearFriend({x:p.tx,z:p.tz,zone:p.zone})},'primary');
+ let box=document.createElement('div');box.innerHTML='<div id="roomlog"></div><form id="chat"><input aria-label="訊息" placeholder="向同行者問好" maxlength="80" required><button class="primary">送出</button></form>';body.append(box);
+ for(let m of messages){let p=document.createElement('div');p.textContent=m;$('roomlog').append(p)}
+ $('chat').onsubmit=e=>{e.preventDefault();let input=e.target.elements[0];if(!input.value.trim()||!peers.size)return;message=input.value.trim();sent=Date.now();line(name,message);input.value=''};
+ button('繼續探索',hide);button(s.host?'結束房間':'離開房間',()=>leaveRoom());
+}
+if(single){
+ network='單人探索';$('people').onclick=openRoom;$('people').setAttribute('aria-label','多人同行');$('count').textContent='多人';
+ if(invite())setTimeout(openRoom,250);
+ window.addEventListener('hashchange',()=>{if(invite()&&!session)openRoom()})
+}
 </script></body></html>
