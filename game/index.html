@@ -23,7 +23,7 @@
 <button id="mapBtn" title="園區地圖 (M)" aria-label="開啟園區地圖"><canvas id="mini" width="320" height="320"></canvas><span class="tag" data-i="map"></span></button>
 <div class="center"><button class="prompt" id="guide"></button><div class="legend"><kbd>W A S D</kbd><span>移動</span><kbd>Shift</kbd><span>快走</span><span data-i="mouse"></span>拖曳視角</div></div>
 <div id="actions"><button class="act" id="avatar"><span class="round" data-i="person"></span>角色</button><button class="act" id="camera"><span class="round" data-i="eye"></span>視角</button><button class="act" id="auto"><span class="round" data-i="walk"></span><span id="autoText">漫遊</span></button><button class="act" id="home"><span class="round" data-i="home"></span>起點</button></div>
-<div id="stick"><div id="nub"></div></div><div id="toast" role="status"></div></div>
+<div id="stick"><div id="nub"></div></div><div id="meter" hidden style="position:absolute;top:48%;left:0;background:#112e32bf;border-radius:6px;padding:4px 8px;font-size:13px">FPS</div><div id="toast" role="status"></div></div>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 (function(){
@@ -372,8 +372,27 @@ function stepTour(dt){
  relocate(stops[j][6],stops[j][1]);toast(stops[j][0]);waitTime=j===9?1.2:4.5;return [0,0]
 }
 
-function resize(){renderer.setPixelRatio(min(devicePixelRatio,mobile?1.1:1.65));renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<.8?72:58;cam.updateProjectionMatrix()}
-window.addEventListener('resize',resize);resize();
+let quality='auto',lite=false,displayFPS=false,fpsSample=0,frameSum=0,frameCount=0,slow=0;
+try{quality=localStorage.getItem('andong-quality')==='eco'?'eco':'auto'}catch{}
+lite=quality==='eco';
+function tune(mode){
+ quality=mode;lite=mode!=='auto';frameSum=frameCount=slow=0;
+ try{localStorage.setItem('andong-quality',mode==='eco'?'eco':'auto')}catch{}
+ resize();updateEffects();
+}
+function updateEffects(){
+ for(let o of zones.out.children)if(o.material===foliage)o.visible=!lite;
+ spray.setDrawRange(0,lite?150:650);fallGeo.setDrawRange(0,lite?48:180)
+}
+function track(ms){
+ if(ms<=0||ms>350||modal.open||document.hidden){frameSum=frameCount=slow=0;return}
+ frameSum+=ms;frameCount++;if(frameSum<1000)return;
+ fpsSample=Math.round(1000*frameCount/frameSum);frameSum=frameCount=0;
+ if(displayFPS)$('meter').textContent=fpsSample+' FPS'+(lite?' · 省電':'');
+ if(mobile&&!lite){slow=fpsSample<24?slow+1:0;if(slow>=2){tune('adaptive');toast('已自動切換省電流暢模式')}}
+}
+function resize(){renderer.setPixelRatio(min(devicePixelRatio,lite?(mobile?.81:1):mobile?1.1:1.65));renderer.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<.8?72:58;cam.updateProjectionMatrix()}
+window.addEventListener('resize',resize);resize();updateEffects();
 function stopAuto(){autoStop=null;auto=false;$('autoText').textContent='漫遊';$('auto').firstElementChild.classList.remove('on')}
 function toggleAuto(){if(auto){stopAuto();return}if(extra||station()===10||zone==='out'&&pos.z<6.9)jump(0);side=pos.x<0?-1:1;waitTime=0;auto=true;$('autoText').textContent='暫停';$('auto').firstElementChild.classList.add('on');toast('自動漫遊中，移動角色可暫停')}
 function tick(dt){let x=0,z=0;if(!$('panel').open){
@@ -436,7 +455,12 @@ answers.forEach((s,j)=>button(s,e=>{if(j!==correct){e.currentTarget.textContent=
 
 let autoStop=null;
 $('task').onclick=$('mapBtn').onclick=map;$('guide').onclick=guide;$('home').onclick=()=>{jump(0);fp=false;$('camera').firstElementChild.classList.remove('on')};$('camera').onclick=changeView;$('auto').onclick=()=>{autoStop=null;toggleAuto()};
-$('help').onclick=()=>show('操作說明','<p>用 WASD 或左下搖桿移動。拖曳畫面或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，E 開啟本站導覽，區網版按 C 與同行者聊天，R 返回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。用地圖切換樓層。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。導覽採教材摘要及裝置語音。</p>');
+$('help').onclick=()=>{
+show('操作說明','<div id="settings"></div>'+'<p>用 WASD 或左下搖桿移動。拖曳畫面或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，E 開啟本站導覽，區網版按 C 與同行者聊天，R 返回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。用地圖切換樓層。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。導覽採教材摘要及裝置語音。</p>');
+let settings=$('settings');
+button('畫質　'+(lite?'省電流暢':'自動調整')+'<em>切換</em>',()=>{tune(lite?'auto':'eco');hide();toast(lite?'已切換省電流暢':'已恢復自動畫質')},'item',settings);
+button((displayFPS?'隱藏':'顯示')+'即時幀率'+(fpsSample?'　'+fpsSample+' FPS':''),()=>{displayFPS=!displayFPS;$('meter').hidden=!displayFPS;hide()},'item',settings)
+};
 $('avatar').onclick=()=>{show('我的角色','<label>同行暱稱<input id="nick" maxlength="12" autocomplete="off"></label><p>角色</p><div class="row" id="gender"></div><p>外套顏色</p>');$('nick').value=name;let sel=suit,kind=styleId;['男 (乾道)','女 (坤道)'].forEach((title,i)=>button(title,e=>{kind=i;$('gender').querySelectorAll('button').forEach(n=>n.classList.remove('active'));e.currentTarget.classList.add('active')},'item'+(kind===i?' active':''),$('gender')));outfits.forEach((s,i)=>button('<span style="border:1px solid #fff4;background:#'+colors[i].toString(16)+';border-radius:50%;width:19px;height:19px"></span>'+s,e=>{sel=i;body.querySelectorAll(':scope > .item').forEach(n=>n.classList.remove('active'));e.currentTarget.classList.add('active')},'item'+(i===sel?' active':'')));button('套用角色',()=>{name=$('nick').value.trim().slice(0,12)||name;styleId=kind;me.appearance(kind);suit=sel;me.coat.color.set(colors[sel]);save();hide();toast((kind?'坤道':'乾道')+' · '+outfits[suit]+' 外套')},'primary')};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('目前瀏覽器不支援全螢幕')}};
 let audioCtx,volume,sound=false;
@@ -476,8 +500,8 @@ try{if(!single)channel=new BroadcastChannel('andong-'+room);if(channel)channel.o
 $('people').onclick=()=>{show('同行旅人','<p id="network"></p><p class="muted">'+(single?'公開試玩版支援單人探索。跨裝置同行請使用區網版。':local?'在同一瀏覽器再開啟一個遊戲分頁即可測試同行。跨裝置需要連線版。':'同一房間的旅人可互相看見、傳送短訊。僅限有權開啟此頁面的人加入。')+'</p><div id="roomlog"></div><form id="chat"><input aria-label="訊息" placeholder="向同行者問好" maxlength="80" required><button class="primary">送出</button></form>');if(single)$('chat').style.display='none';refresh();for(let s of messages){let p=document.createElement('div');p.textContent=s;$('roomlog').append(p)}$('chat').onsubmit=e=>{e.preventDefault();let input=e.target.elements[0];if(!input.value.trim())return;message=input.value.trim();sent=Date.now();line(name,message);broadcast();input.value=''};if(!local)button('複製同行網址',async e=>{let target=e.currentTarget;try{await navigator.clipboard.writeText(location.href);target.textContent='已複製'}catch{let i=document.createElement('input');i.value=location.href;body.append(i);i.select()}})};
 function movePeers(dt){for(let p of peers.values()){p.player.root.visible=p.zone===zone;if(!p.player.root.visible)continue;let dx=p.tx-p.x,dz=p.tz-p.z,k=1-Math.exp(-dt*7);p.x+=dx*k;p.z+=dz*k;p.player.update(p.x,p.z,p.face,Math.hypot(dx,dz)*6,dt)}}
 let last=0,frame=0;
-function run(now){if(mobile&&frame&&now-last<31){requestAnimationFrame(run);return}let dt=min(.066,(now-last)/1000);last=now;tick(dt);if(auto&&autoStop!==null&&station()===autoStop&&pos.z<=stops[autoStop][1]+.1){stopAuto();autoStop=null;guide()}movePeers(dt);if(frame%4===0)mini();
+function run(now){if(frame&&now-last<(modal.open?120:mobile||lite?31:0)){requestAnimationFrame(run);return}if(frame)track(now-last);let dt=min(.066,(now-last)/1000);last=now;tick(dt);if(auto&&autoStop!==null&&station()===autoStop&&pos.z<=stops[autoStop][1]+.1){stopAuto();autoStop=null;guide()}movePeers(dt);if(frame%(lite?8:4)===0)mini();
 if(sound)volume.gain.setTargetAtTime(.004+.23*Math.exp(-abs(pos.z-18)/10),audioCtx.currentTime,.2);
-if(zone==="out")animateWater(dt,now/1000);if(!mobile&&zone==="out"&&pos.z>9&&frame%3===0)reflect();renderer.render(scene,cam);if(!frame){$('loader').hidden=true;renderer.domElement?.focus();setTimeout(sync,0)}frame++;requestAnimationFrame(run)}
+if(zone==="out"&&(!lite||frame%2===0))animateWater(lite?dt*2:dt,now/1000);if(!mobile&&zone==="out"&&pos.z>9&&frame%(lite?12:3)===0)reflect();renderer.render(scene,cam);if(!frame){$('loader').hidden=true;renderer.domElement?.focus();setTimeout(sync,0)}frame++;requestAnimationFrame(run)}
 $('loading').textContent='正在繪製迎啟橋…';if(single){$('people').setAttribute('aria-label','單人試玩說明');$('count').textContent='單人'}updateTask();requestAnimationFrame(run);
 </script></body></html>
