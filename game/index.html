@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山 ｜ 雲遊山境</title>
 <meta name="author" content="宏教分壇 Harry Pottter">
-<meta name="version" content="4.0.5">
+<meta name="version" content="4.0.6">
 <meta name="description" content="從迎啟橋出發，步行探索安東彌勒山 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -156,6 +156,47 @@
  #hud.typing :is(#stick,#aim,.center,#actions,#social){visibility:hidden}
 }
 
+
+/* The guide is a non-modal side panel. Keep the avatar and sticks clear. */
+#guideCard[hidden],#guidePage[hidden]{display:none}
+#guideCard{position:absolute;left:0;top:76px;width:min(330px,31vw);max-height:calc(100% - 260px);display:flex;flex-direction:column;z-index:3;pointer-events:auto;color:#f5f9ef;background:#0c2b30ee;border:1px solid #fff3;border-radius:18px;box-shadow:0 7px 28px #00131336;overflow:hidden}
+#guideBar{display:flex;align-items:center;gap:4px;flex:none;flex-wrap:wrap;padding:9px 11px}
+#guideTitle{font-size:17px;letter-spacing:.04em;flex:1;color:#ffe6b6;min-width:0}
+#guideBar button{font-size:21px;width:34px;height:34px;border-radius:50%;background:#ffffff12}
+#guideBar #guideVoice{font-size:13px;width:auto;min-width:77px;padding:0 10px;color:#183c37;background:#f9dfac;border-radius:16px}
+#guidePage{padding:0 15px 12px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;user-select:text;-webkit-user-select:text;scrollbar-width:thin;line-height:1.65;font-size:15px}
+#guidePage p{margin:5px 0 10px}
+#guidePage .item,#guidePage .primary{padding:9px 11px;margin:7px 0;font-size:14px}
+#guidePage .real img{max-height:19dvh}
+#hud.reading #task{display:none}
+@media(max-width:990px),(pointer:coarse){
+ #guideCard{max-height:calc(100% - 300px);width:33vw;top:64px}
+ #guideBar{padding:6px 8px}
+ #guideTitle{font-size:15px}
+ #guideBar button{width:30px;height:30px}
+ #guideBar #guideVoice{font-size:12px;padding:0 7px;min-width:0}
+ #guidePage{font-size:14px;padding:0 10px 8px}
+}
+@media(orientation:portrait) and (max-width:900px){
+ #guideCard{width:min(100%,395px);top:65px;max-height:calc(39dvh - 75px)}
+ #hud.reading #mapBtn{top:auto;bottom:36%;right:0;width:55px;height:55px}
+ #hud.reading #mapBtn .tag{display:none}
+}
+@media(orientation:landscape) and (max-height:600px),(orientation:landscape) and (pointer:coarse){
+ #guideCard{top:0;max-height:calc(100% - 104px);width:32vw}
+ #hud.expanded #guideCard{top:49px;max-height:calc(100% - 152px)}
+ #hud.reading:has(.history) #guideCard{max-height:calc(100% - 179px)}
+ #hud.expanded.reading:has(.history) #guideCard{max-height:calc(100% - 226px)}
+ #hud.typing #guideCard{visibility:hidden}
+ #guideTitle{font-size:14px}
+ #guideBar{gap:2px;padding:5px 7px}
+ #guideBar button{height:29px;width:29px}
+ #guidePage{line-height:1.55}
+}
+@media(orientation:landscape) and (max-height:600px) and (pointer:fine) and (min-width:801px){
+ #guideCard{top:58px;max-height:calc(100% - 195px)}
+}
+
 </style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區"></canvas><div class="shade"></div>
 <div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
@@ -165,6 +206,9 @@
 <div class="center"><button class="prompt" id="guide" title="景點導覽 (E)"></button></div>
 <div id="actions"><button class="act" id="avatar"><span class="round" data-i="person"></span>角色</button><button class="act" id="camera" title="切換視角 (V)"><span class="round" data-i="eye"></span>視角</button><button class="act" id="auto" title="自動漫遊 (G)"><span class="round" data-i="walk"></span><span id="autoText">漫遊</span></button><button class="act" id="home" title="回到起點 (R)"><span class="round" data-i="home"></span>起點</button></div>
 <div id="aim" aria-label="視角搖桿"><div id="eyeNub" data-i="compass"></div></div>
+<aside id="guideCard" aria-label="景點介紹" hidden>
+<div id="guideBar"><strong id="guideTitle"></strong><button id="guideVoice">播放原聲導覽</button><button id="foldGuide" aria-label="收合介紹" aria-expanded="true">−</button><button id="dismissGuide" aria-label="關閉景點介紹" title="關閉景點介紹 (Esc)">×</button></div>
+<div id="guidePage"></div></aside>
 <section id="chatDock" aria-label="附近聊天">
 <div id="roomlog" role="log" aria-label="聊天紀錄" aria-live="polite" tabindex="0"></div>
 <button type="button" id="chatLatest" hidden>↓ 新訊息</button>
@@ -183,7 +227,7 @@
 <label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label>
 <button id="enter" class="primary" type="submit">以訪客身分進入</button>
 <div id="googleSign"></div><p id="accountNote">也可以使用 Google 帳號登入，再自訂暱稱。</p>
-<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.0.5</span></footer></form></section>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.0.6</span></footer></form></section>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
@@ -1106,7 +1150,7 @@ yaw+=(e.clientX-drag[0])*direction;pitch=clamp(pitch-(e.clientY-drag[1])*directi
 view.onlostpointercapture=()=>drag=null;view.onwheel=e=>{pitch=clamp(pitch-e.deltaY*.0011,-1.11,1.46)};
 const stick=$('stick');function stickMove(e){let r=stick.getBoundingClientRect(),x=e.clientX-r.x-r.width/2,y=e.clientY-r.y-r.height/2,k=max(r.width*.33,Math.hypot(x,y));axis=[x/k,y/k];$('nub').style.transform='translate('+axis[0]*30+'px,'+axis[1]*30+'px)'}
 stick.onpointerdown=e=>{stopAuto();stick.setPointerCapture(e.pointerId);stickMove(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))stickMove(e)};stick.onlostpointercapture=()=>{axis=[0,0];$('nub').style.transform=''};
-onkeydown=e=>{if(e.isComposing||e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName)||!entered||$('panel').open||e.metaKey||e.ctrlKey||e.altKey)return;if(/^(Key[WASD]|Arrow)/.test(e.code))stopAuto();held.add(e.code);if(e.repeat)return;let id={KeyM:'mapBtn',KeyE:'guide',KeyV:'camera',KeyH:'help',KeyR:'home',KeyG:'auto',KeyC:'people'}[e.code];if(id)$(id).click()};
+onkeydown=e=>{if(e.isComposing||e.target?.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName)||!entered||$('panel').open||e.metaKey||e.ctrlKey||e.altKey)return;if(e.code==='Escape'&&!guideCard.hidden){closeGuide();return}if(/^(Key[WASD]|Arrow)/.test(e.code))stopAuto();held.add(e.code);if(e.repeat)return;let id={KeyM:'mapBtn',KeyE:'guide',KeyV:'camera',KeyH:'help',KeyR:'home',KeyG:'auto',KeyC:'people'}[e.code];if(id)$(id).click()};
 onkeyup=e=>held.delete(e.code);onblur=()=>{held.clear();axis=[0,0];look=[0,0]};
 
 const aim=$('aim');
@@ -1276,6 +1320,7 @@ function toggleAuto(){if(auto)return stopAuto();let i=journey.indexOf(station())
 function approachAngle(target,dt){yaw+=Math.atan2(sin(target-yaw),cos(target-yaw))*min(1,dt*4.9)}
 function stepTour(dt){
  if(rest>0){
+  if(speech)return [0,0];
   rest-=dt;
   if(rest<=0){let next=journey[journey.indexOf(targetStop)+1];if(touring&&next!==undefined)walkTo(next,true);else stopAuto()}
   return [0,0]
@@ -1285,6 +1330,7 @@ function stepTour(dt){
   let i=targetStop;
   if(i>=0){yaw=face=destinations[i][3];pitch=i===10?.38:i===3?.036:i===5?-.15:i===13?.37:.04;toast('抵達'+stops[i][0])}
   if(i===-2){yaw=face=roadHeading;toast('已抵達園區道路')}if(touring)rest=3.1;else stopAuto();
+  if(i>=0)guide(i,true);
   return [0,0]
  }
  let [x,z]=route[0],goal=route[min(route.length-1,5)],dx=x-pos.x,dz=z-pos.z;
@@ -1353,6 +1399,7 @@ function tick(dt){
  me.update(pos.x,pos.z,-face,walkSpeed,dt,level);
  followCamera(dt);
  if(station()!==routeState)updateTask();
+ watchGuide(dt);
  if(auto&&targetStop>=0)$('mission').textContent='步行至'+stops[targetStop][0];
  for(let [key,l,X,Z,w,d] of rooms){
   let g=zones[key];g.visible=level!==2||atStair(pos.x,pos.z);
@@ -1588,17 +1635,17 @@ document.querySelectorAll('[data-i]').forEach(o=>o.innerHTML=icon(o.dataset.i));
 function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(lastTip);lastTip=setTimeout(()=>$('toast').classList.remove('show'),2800)}
 function updateTask(){routeState=station();let next=[...journey,15].find(i=>!visited.has(i))??-1;$('progress').textContent='參訪手札　'+visited.size+' / '+stops.length;$('mission').textContent=next<0?'參訪圓滿':(next==routeState?'認識':'前往')+stops[next][0];$('guide').innerHTML=icon('book')+'<b class="serif">'+(stops[routeState][0])+'</b>景點導覽'}
 let modal=$('panel'),body=$('body'),speech;
-function silence(){if(speech){let a=speech;speech=null;a.pause();a.removeAttribute("src");a.load()}}
-function hide(){modal.close();silence()}
-function show(title,html,sub='安東彌勒山'){releaseTalk();held.clear();axis=[0,0];look=[0,0];silence();body.innerHTML='<span class="small">'+sub+'</span><h2>'+title+'</h2>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
-$('close').onclick=hide;modal.onclose=silence;modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()}};
+function silence(){if(speech){let a=speech;speech=null;a.cancel()}}
+function hide(){modal.close();closeGuide()}
+function show(title,html,sub='安東彌勒山'){releaseTalk();held.clear();axis=[0,0];look=[0,0];closeGuide();body.innerHTML='<span class="small">'+sub+'</span><h2>'+title+'</h2>'+html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+$('close').onclick=hide;modal.onclick=e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()}};
 function button(s,f,cls='item',parent=body){let el=document.createElement('button');el.className=cls;el.innerHTML=s;el.onclick=f;parent.append(el);return el}
 const photoBase='https://greenmail1011.github.io/andong/';
 const photos={"hero":"assets/hero.webp","bridge":"assets/bridge.webp","trees":"assets/trees-bridge.jpg","waterfall":"assets/waterfall.webp","buddha":"assets/buddha.webp","hall":"assets/hall.webp","stairs":"assets/stairs.webp","zen":"assets/zen.webp","welcome":"assets/welcome.webp","temple":"assets/temple.webp","corridor":"assets/corridor.webp","heritage":"assets/heritage.webp","culture":"assets/culture.webp","museum":"assets/museum.webp","conference":"assets/conference.webp","history":"assets/history.webp"};
 function photo(key){if(!photos[key])return '';return '<a class="real" href="'+photoBase+photos[key]+'" target="_blank" rel="noopener"><img src="'+mediaUrl(photos[key].split('/').pop())+'" alt="導覽實景照片" loading="eager"><span>查看原圖　·　安東彌勒山導覽</span></a>'}
 $('task').onclick=$('mapBtn').onclick=map;$('guide').onclick=guide;$('home').onclick=()=>{walkTo(0);fp=false;$('camera').firstElementChild.classList.remove('on')};$('camera').onclick=changeView;$('auto').onclick=()=>{toggleAuto()};
 $('help').onclick=()=>{
-show('操作說明','<div id="settings"></div>'+'<p>左搖桿移動，右搖桿轉動視角。電腦使用 WASD。手機首次在場景或搖桿操作時會嘗試全螢幕，橫放自動收起遊戲選單。手機往上滑抬頭、往下滑低頭，往左右滑就向該方向轉。電腦可用滑鼠拖曳或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，E 開啟本站導覽，按 C 查看同行旅人，Enter 開啟下方聊天，按住空白鍵說話、放開關麥，點下方麥克風可持續開麥，R 步行回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。主殿前方樓梯從左往右上樓。地圖可帶你步行到各站。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。語音來自安東彌勒山原站的 Yui 配音。</p>');
+show('操作說明','<div id="settings"></div>'+'<p>左搖桿移動，右搖桿轉動視角。電腦使用 WASD。手機首次在場景或搖桿操作時會嘗試全螢幕，橫放自動收起遊戲選單。手機往上滑抬頭、往下滑低頭，往左右滑就向該方向轉。電腦可用滑鼠拖曳或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，靠近景點時自動顯示介紹及播放原聲。E 切換本站介紹，按 C 查看同行旅人，Enter 開啟下方聊天，按住空白鍵說話、放開關麥，點下方麥克風可持續開麥，R 步行回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。主殿前方樓梯從左往右上樓。地圖可帶你步行到各站。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。語音來自安東彌勒山原站的 Yui 配音。</p>');
 body.append(document.querySelector('#entry .credits').cloneNode(true));
 let settings=$('settings');button('山間天氣　'+modeNames[weatherMode]+'<em>切換</em>',weatherMenu,'item',settings);
 button('畫質　'+(lite?'省電流暢':'自動調整')+'<em>切換</em>',()=>{tune(lite?'auto':'eco');hide();toast(lite?'已切換省電流暢':'已恢復自動畫質')},'item',settings);
@@ -1713,7 +1760,7 @@ function map(){
   let h=document.createElement('p');h.className='small';h.textContent=title;body.append(h);
   for(let i of ids){
    let [x,z,l]=destinations[i],here=level===l&&Math.hypot(x-pos.x,z-pos.z)<1.25;
-   button(icon(visited.has(i)?'book':'diamond')+stops[i][0]+'<em>'+(here?'聽導覽':visited.has(i)?'已收錄 · 步行':'步行前往')+'</em>',()=>here?guide():walkTo(i),'item'+(here?' active':''))
+   button(icon(visited.has(i)?'book':'diamond')+stops[i][0]+'<em>'+(here?'聽導覽':visited.has(i)?'已收錄 · 步行':'步行前往')+'</em>',()=>here?guide(i,true):walkTo(i),'item'+(here?' active':''))
   }
  }
  for(let [title,d] of [['迎啟橋入口道路',[0,88,0,0]],['西側環山路',[-34,3,0,0]],['主殿後方步道',[0,-50,0,pi]],['東側環山路',[34,3,0,pi]]]){
@@ -1721,17 +1768,89 @@ function map(){
  }
  button('園區空拍對照',()=>{show('園區空拍',photo('hero')+photo('bridge'),'建設期間紀錄');button('返回地圖',map)})
 }
-function guide(){
- stopAuto();let i=station(),[title,,desc,q,answers,correct,,key]=stops[i],data=guideData.find(a=>a.id===key);
+const guideCard=$('guideCard'),guidePage=$('guidePage');
+let cardStop=-1,arrivedAt=-1,entryDelay=1.2;
+function closeGuide(){
+ silence();cardStop=-1;guideCard.hidden=true;$('hud').classList.remove('reading');
+ guidePage.innerHTML=''
+}
+$('dismissGuide').onclick=closeGuide;
+$('foldGuide').onclick=()=>{
+ guidePage.hidden=!guidePage.hidden;
+ $('foldGuide').textContent=guidePage.hidden?'＋':'−';
+ $('foldGuide').setAttribute('aria-expanded',String(!guidePage.hidden));
+ $('foldGuide').setAttribute('aria-label',guidePage.hidden?'展開介紹':'收合介紹')
+};
+function proximity(i){
+ const [x,z,l]=destinations[i];
+ if(level!==l)return Infinity;
+ let room=stops[i][6];
+ if(room!=='out'&&room!=='upper')return room===zone?0:Infinity;
+ if(i===3)return Math.max(0,Math.hypot(pos.x,pos.z-2.14)-2.1);
+ if(i===2)return Math.hypot(Math.max(0,abs(pos.x)-8),pos.z-z);
+ if(level===2)return i===9?Math.max(0,22-Math.hypot(pos.x,pos.z-cz)):Math.max(0,Math.hypot(pos.x,pos.z-cz)-16);
+ return Math.hypot(pos.x-x,pos.z-z)
+}
+function watchGuide(dt){
+ if(!entered||document.hidden||modal.open)return;
+ if(arrivedAt>=0&&proximity(arrivedAt)>4.8)arrivedAt=-1;
+ if(auto||!chatBox.hidden)return;
+ if(entryDelay>0){entryDelay-=dt;return}
+ let i=station();
+ if(arrivedAt!==i&&proximity(i)<2.65)guide(i,true)
+}
+function playNarration(key,b){
+ if(speech){silence();return}
+ let stopped=false,src,clip;
+ let active=()=>speech===job&&!stopped;
+ const job=speech={cancel(){
+  stopped=true;
+  if(src){src.onended=null;src.stop();src.disconnect()}
+  if(clip){clip.onended=clip.onerror=null;clip.pause();clip.removeAttribute('src');clip.load()}
+  b.textContent='播放原聲導覽'
+ }};
+ function end(failed=false){
+  if(!active())return;
+  speech=null;b.textContent=failed?'點此播放原聲導覽':'重新播放';
+  if(touring&&rest>0)rest=2.2
+ }
+ let url=mediaUrl('yui/'+key+'.mp3');
+ b.textContent='停止播放';
+ function stream(){
+  if(!active())return;
+  clip=new Audio(url);clip.onended=()=>end();clip.onerror=()=>end(true);
+  clip.play().catch(()=>end(true))
+ }
+ // An audio context resumed on entering the park also works after a long walk.
+ let a=voiceContext?.state==='running'?voiceContext:audioCtx;
+ if(a?.state==='running'&&a.decodeAudioData&&window.fetch){
+  fetch(url).then(r=>{if(!r.ok)throw Error();return r.arrayBuffer()})
+  .then(bytes=>active()?a.decodeAudioData(bytes):null).then(buf=>{
+   if(!active())return;
+   if(a.state!=='running')return stream();
+   src=a.createBufferSource();src.buffer=buf;src.connect(a.destination);
+   src.onended=()=>end();src.start()
+  }).catch(stream)
+ }else stream()
+}
+function guide(index,automatic=false){
+ let i=typeof index==='number'?index:station();
+ if(!automatic&&cardStop===i&&!modal.open){
+  if(guidePage.hidden)$('foldGuide').onclick();else closeGuide();return
+ }
+ if(modal.open)modal.close();
+ if(!automatic)stopAuto();
+ silence();cardStop=arrivedAt=i;guideCard.hidden=false;guidePage.hidden=false;
+ $('hud').classList.add('reading');$('foldGuide').textContent='−';
+ $('foldGuide').setAttribute('aria-expanded','true');$('foldGuide').setAttribute('aria-label','收合介紹');
+ let [title,,desc,q,answers,correct,,key]=stops[i],data=guideData.find(a=>a.id===key);
  let facts=data.facts.map(f=>'<li>'+f+'</li>').join('');
- show(title,'<div id="listen"></div>'+photo(key)+(key==='zen'?photo('welcome'):'')+'<p>'+data.story+'</p><ul class="facts">'+facts+'</ul>'+(desc?'<p>'+desc+'</p>':'')+'<p>'+q+'</p><div id="quiz"></div><div id="toNext"></div>',data.floor+'　／　'+data.sub);
- let b=button(icon('sound')+'播放原聲導覽',()=>{
-  if(speech){silence();b.innerHTML=icon('sound')+'播放原聲導覽';return}
-  let a=speech=new Audio(mediaUrl('yui/'+key+'.mp3'));b.textContent='停止播放';
-  a.onended=()=>{if(speech===a){speech=null;b.textContent='重新播放'}};
-  a.onerror=()=>{if(speech===a){speech=null;b.textContent='無法載入配音，點此重試'}};
-  a.play().catch(()=>a.onerror?.())
- },'primary',$('listen'));
+ $('guideTitle').textContent=title;
+ guidePage.innerHTML='<p>'+data.story+'</p><div id="listen"></div>'+photo(key)+(key==='zen'?photo('welcome'):'')+'<ul class="facts">'+facts+'</ul>'+(desc?'<p>'+desc+'</p>':'')+'<p>'+q+'</p><div id="quiz"></div><div id="toNext"></div>';
+ guidePage.scrollTop=0;
+ let b=$('guideVoice');b.textContent='播放原聲導覽';b.onclick=()=>playNarration(key,b);
+ if(automatic)b.onclick();
+
  if(i===3)button('近看黃玉彌勒佛',()=>{
   hide();yaw=Math.atan2(-pos.x,pos.z-2.18);pitch=Math.atan2(4.37-ground(pos.z)-eyeHeight(),Math.hypot(pos.x,pos.z-2.18));if(!fp)changeView()
  },'item',$('listen'));
@@ -1743,8 +1862,7 @@ function guide(){
  }
  answers.forEach((s,j)=>button(s,e=>{
   if(j!==correct){e.currentTarget.textContent=s+'　再想想看';return}
-  visited.add(i);save();updateTask();show(visited.size===stops.length?'參訪圓滿':'已收錄到手札','<p>'+title+' · '+answers[j]+'</p><p>已完成 '+visited.size+' / '+stops.length+' 站。</p>','答對了');
-  onward(body)
+  visited.add(i);save();updateTask();$('quiz').textContent=(visited.size===stops.length?'參訪圓滿':'已收錄到手札')+' · '+answers[j]+'　'+visited.size+' / '+stops.length
  },'item',$('quiz')));
  onward($('toNext'))
 }
