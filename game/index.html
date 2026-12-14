@@ -10,7 +10,12 @@
 @media(pointer:coarse),(max-width:800px){.legend{display:none}#stick{pointer-events:auto;touch-action:none;position:absolute;display:grid;place-items:center;bottom:5px;left:0;background:#122f3545;border:1px solid #fff9;border-radius:50%;width:105px;height:105px}#nub{width:46px;height:46px;border-radius:50%;background:#ffffff80;border:1px solid #fff}#mapBtn{width:92px;height:92px;top:73px;left:auto;right:3px}.tag{padding:5px}#hud{inset:max(17px,env(safe-area-inset-top)) max(17px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(17px,env(safe-area-inset-left))}.center{bottom:12px}.round,.act .round{width:40px;height:40px}nav,#actions{gap:7px}.task{top:67px}.prompt kbd{display:none}.brand{gap:8px}.brand svg{width:36px}h1{font-size:21px}.sub{font-size:10px}.status{padding:0 10px;height:38px}}
 @media(max-width:650px){#full{display:none}.status{font-size:13px;gap:4px}#actions{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}.center{bottom:144px}.prompt{font-size:14px;padding:9px 15px}.task{padding:7px 17px 7px 8px;gap:7px}.task strong{font-size:14px}.task svg{width:20px}.sub{letter-spacing:.12em}.brand svg{display:none}#toast{top:30%}.act{font-size:12px;gap:2px}.small{font-size:12px}.round{width:37px;height:37px}nav{gap:5px}h1{font-size:20px;letter-spacing:.09em}#mapBtn{width:77px;height:77px}}
 @media(max-height:500px){#mapBtn{top:60px;width:65px;height:65px}.task{top:54px}.center{bottom:0}.legend{display:none}#stick{width:83px;height:83px}#toast{top:24%}.act{font-size:12px}#actions{gap:6px;display:flex}.act .round{width:36px;height:36px}}
-#gender button{flex:1;width:auto;justify-content:center}#gender .active,.item.active{background:#fae2af;color:#153835}button.active em{color:#39524c}.real{color:#ffe2b3;display:block;font-size:14px;text-decoration:none;margin:8px 0}.real img{display:block;width:100%;border-radius:12px;margin-bottom:6px;max-height:34vh;object-fit:contain;background:#102525}.real span{display:block;text-align:center}#panel{overscroll-behavior:contain}#close{z-index:5}#task{max-width:65vw}</style></head><body>
+#gender button{flex:1;width:auto;justify-content:center}#gender .active,.item.active{background:#fae2af;color:#153835}button.active em{color:#39524c}.real{color:#ffe2b3;display:block;font-size:14px;text-decoration:none;margin:8px 0}.real img{display:block;width:100%;border-radius:12px;margin-bottom:6px;max-height:34vh;object-fit:contain;background:#102525}.real span{display:block;text-align:center}#panel{overscroll-behavior:contain}#close{z-index:5}#task{max-width:65vw}@media(max-width:650px) and (orientation:portrait){
+.center{bottom:25px;left:51%;max-width:calc(100vw - 244px)}.prompt{max-width:100%;white-space:normal;line-height:1.35;display:grid;justify-items:center;gap:3px;border-radius:17px;padding:8px 12px;font-size:12px;letter-spacing:.03em}.prompt b{font-size:15px;letter-spacing:.02em;padding:0;margin:0;border:none}.prompt svg{display:none}
+}
+@media(max-width:360px){#stick{width:82px;height:82px}.center{max-width:calc(100vw - 209px);left:48%;bottom:10px}.prompt{padding:7px 5px}}
+.real img{min-height:100px}
+</style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區"></canvas><div class="shade"></div>
 <div id="hud"><header><div class="brand"><svg viewBox="0 0 52 52"><path d="M26 6Q10 23 26 40Q42 23 26 6ZM26 41Q6 40 6 14Q14 16 19 22M26 41Q46 40 46 14Q38 16 33 22M8 26L1 24Q7 48 26 42Q45 48 51 24L44 26M15 47Q26 50 37 47"/></svg><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
 <nav><button class="status glass" id="people" aria-label="同行與聊天"><i class="dot" id="net"></i><span data-i="people"></span><span id="count">1 人</span></button><button class="round" id="audio" aria-label="開關環境音" title="環境音" data-i="mute"></button><button class="round" id="full" aria-label="全螢幕" title="全螢幕" data-i="expand"></button><button class="round" id="help" aria-label="操作說明" title="操作說明" data-i="help"></button></nav></header>
@@ -113,7 +118,7 @@ function reflect(){mirrorCam.copy(cam);mirrorCam.position.y=-1.32-cam.position.y
 // Fine clusters of needles, intertwined branches and cypress silhouettes
 const needles=tex(256,256,c=>{for(let i=0;i<2400;i++){let a=rr(0,tau),r=110*Math.pow(rand(),.66),x=128+cos(a)*r,y=128+sin(a)*r*.86,b=rr(.53,1);c.fillStyle='rgb('+[255,251,221].map(k=>Math.round(k*b)).join(',')+')';c.beginPath();c.ellipse(x,y,rr(2,9),rr(1.3,4),a,0,tau);c.fill()}});
 let foliage=new T.MeshLambertMaterial({color:0xffffff,map:needles,alphaTest:.42,side:T.DoubleSide}),clump=new T.IcosahedronGeometry(1,0),dense=new T.MeshLambertMaterial({color:0xffffff,flatShading:true});
-function tree(x,z,h,baseY,autumn){let top=baseY+h,spread=rr(.148,.21)*h,col=new T.Color(pick(autumn?[0xb54c18,0xd86c1e,0xe59326,0xc25913,0xebac36,0xae3814]:[0x608238,0x7b932e,0x376439,0x446c42,0x98a12c]));
+function tree(x,z,h,baseY,autumn){let top=baseY+h,spread=rr(.122,.177)*h,col=new T.Color(pick(autumn?[0xb54c18,0xd86c1e,0xe59326,0xc25913,0xebac36,0xae3814]:[0x608238,0x7b932e,0x376439,0x446c42,0x98a12c]));
 add(cone,bark,x,baseY+h*.5,z,h*.027,h,h*.027);let close=abs(x)<19;
 for(let j=0;j<(mobile?(close?22:8):(close?42:16));j++){let u=rand()*.72+.245,a=j*2.4,r=spread*(1-u)*rr(.72,1.42),y=baseY+u*h,xx=x+r*sin(a),zz=z+r*cos(a),w=spread*(1-u+.13)*rr(.62,1.04),shade=col.clone().multiplyScalar(.54+u*.69+rr(-.07,.18));
 if(close&&j%2===0)beam(bark,V(x,y-r*.62,z),V(xx,y,zz),h*.0032);
@@ -121,7 +126,7 @@ add(clump,dense,xx,y,zz,w*.72,w*.58,w*.69,a,false,shade.clone().multiplyScalar(.
 for(let k=0;k<(mobile?(close?2:1):(close?3:2));k++)add(panel,foliage,xx+rr(-.3,.3)*w,y+rr(-.32,.32)*w,zz+rr(-.32,.32)*w,w*2.7,w*1.98,1,a+k*1.14,close&&k===0,shade)}
 }
 for(let s of [-1,1]){for(let j=0;j<26;j++){let z=rr(-10,85);tree(s*rr(z<36?38:32,48),z,rr(8,21),-.64,rand()<.49)}
-for(let j=0;j<12;j++){let z=27+j*4.8+rr(-.6,.6),x=s*rr(10,13);tree(x,z,rr(9,18),-.87,j%4!==0);add(rough,rock,x,-.64,z,3.8,.94,3.3,rand());for(let i=0;i<10;i++){add(rough,leaf,x+rr(-3,3),-.2,z+rr(-2,2),rr(.7,1.4),rr(.34,1.17),1,rand(),false,new T.Color(pick([0xa8d655,0xfafa9a,0xfcc777])))}}
+for(let j=0;j<12;j++){let z=27+j*4.8+rr(-.6,.6),x=s*rr(11,13);tree(x,z,rr(9,15),-.87,j%4!==0);add(rough,rock,x,-.64,z,3.8,.94,3.3,rand());for(let i=0;i<10;i++){add(rough,leaf,x+rr(-3,3),-.2,z+rr(-2,2),rr(.7,1.4),rr(.34,1.17),1,rand(),false,new T.Color(pick([0xa8d655,0xfafa9a,0xfcc777])))}}
 for(let j=0;j<140;j++){let z=rr(27,81),x=s*rr(8.4,15.7);add(rough,rock,x,-.78,z,rr(.3,1.36),rr(.25,.92),.83,rand(),false);if(j%2===0)for(let k=0;k<8;k++)cyl(leaf,x+rr(-1,1),-.632+rand()*.04,z+rr(-1,1),rr(.09,.36),.024,0,false)}
 }
 let fallGeo=new T.BufferGeometry(),leaves=new Float32Array(180*3);for(let i=0;i<leaves.length;i+=3){leaves[i]=rr(-12,12);leaves[i+1]=rr(0,16);leaves[i+2]=rr(15,72)}
@@ -141,7 +146,7 @@ const drum=(m,R,Y,H)=>add(new T.CylinderGeometry(R,R,H,80),m,x,Y,z,1,1,1,0,false
 drum(iron,r,y-.16,.32);drum(slate,r*.93,y-1.2,2.12);
 for(let i=0;i<3;i++)drum(zinc,r*(.985-i*.014),y-.48-i*.53,.1);
 drum(slate,r*.204,y+h+.24,.54);drum(zinc,r*.21,y+h+.58,.15);
-let s=r*.048;cyl(gilt,x,y+h+.64+s*.32,z,s*.65,s*.65);add(ball,gilt,x,y+h+.65+s*1.18,z,s,s,s);
+let s=r*.053;cyl(gilt,x,y+h+.64+s*.32,z,s*.65,s*.65);add(ball,gilt,x,y+h+.65+s*1.18,z,s,s,s);
 }
 const bridgeX=z=>{let t=clamp((z-26)/58,0,1);return 2.78*sin(t*tau*2)*sin(pi*t)**.62},
 bridgeW=z=>1.62+4.8*max(0,1-(z-26)/8)**2+1.65*max(0,1-(84-z)/6)**2,
@@ -153,6 +158,7 @@ box(z<55?woodA:woodB,x,-.137,z,w*2,.274,.197,0,false);box(inlay,x,-.24,z,w*2,.15
 for(let s of [-1,1]){
 let edgeZ=v=>V(bridgeX(v)+s*bridgeW(v),.98,v),p=edgeZ(z-.1),q=edgeZ(z+.1);
 if(Math.hypot(x+s*w,z-55)<4.65)continue;
+beam(inlay,V(p.x,-.014,p.z),V(q.x,-.014,q.z),.072,false);
 if(j%6===0)box(iron,p.x,.49,p.z,.07,1,.067,0,false);
 beam(iron,p,q,.042,false);
 if(j%2===0)for(let y of [.32,.58]){let a=edgeZ(z-.1),b=edgeZ(z+.3);a.y=b.y=y;beam(iron,a,b,.018,false)}
@@ -173,7 +179,7 @@ box(green,s*13,y-.3,z,6,.55,.515)}
 for(let j=0;j<5;j++)tree(s*rr(10.6,15),15+j*2.45,rr(7,11),2.22-j*.58,j%2===0)
 }
 for(let i=0;i<3;i++){let z=22-(i+.5)*8/3;box(pool,0,.8*i-.05,z,7.94,.23,2.68);for(let j=0;j<14;j++){let y=.8*i+.8*j/14;box(vein,0,y,z+1.27-j*.189,7.97,.18,.2);box(cold,0,y+.091,z+1.34-j*.189,7.96,.01,.025,0,false)}
-for(let s of [-1,1])for(let k=0;k<5;k++){let u=z+.83-k*.14,b=.8*i+(22-u-(8*i/3))*.3;add(rough,vein,s*(.96+k*.51),b+.22,u,.17,.57,.41,s*.3);add(rough,cold,s*(.96+k*.51),b+.46,u-.09,.15,.35,.26,s*.3)}
+for(let s of [-1,1])for(let k=0;k<5;k++){let u=z+.83-k*.14,b=.8*i+(22-u-(8*i/3))*.3;add(rough,vein,s*(.96+k*.51),b+.19,u,.13,.48,.39,s*.3);add(rough,cold,s*(.96+k*.51),b+.33,u-.09,.136,.34,.26,s*.3)}
 add(rough,vein,0,i*.8+.58,z,.23,.57,.54,.1)}
 for(let i=0;i<drops.length;i+=3){drops[i]=rr(-3.84,3.84);drops[i+2]=rr(14,22)}
 spray.setAttribute('position',new T.BufferAttribute(drops,3));scene.add(new T.Points(spray,new T.PointsMaterial({color:0xecfffb,size:.055,opacity:.66,transparent:true})))
@@ -191,7 +197,7 @@ for(let k=0;k<3;k++)for(let j=0;j<7;j++){box(glass,-17.96,1.45+k*3.06,43+j*3,.12
 function exterior(){
 bridge();waterfall();wings();
 roof(0,21.5,-21,22,6.1);
-for(let s of [-1,1])roof(s*22,15.4,-14,4.6,1.3);
+for(let s of [-1,1])roof(s*23.5,15.4,-14,4.6,1.3);
 add(new T.CylinderGeometry(18,18,6,90),gray,0,16.7,-21,1,1,1);
 const drum=(m,r,y,h)=>add(new T.CylinderGeometry(r,r,h,100),m,0,y,-19,1,1,1);
 drum(gray,29,12.56,3);drum(slate,28.84,10.33,1.52);drum(white,29,9.37,.54);
@@ -412,7 +418,7 @@ $('close').onclick=hide;modal.onclose=silence;modal.onclick=e=>{if(e.target===mo
 function button(s,f,cls='item',parent=body){let el=document.createElement('button');el.className=cls;el.innerHTML=s;el.onclick=f;parent.append(el);return el}
 const photoBase='https://greenmail1011.github.io/andong/';
 const photos={"hero":"assets/hero.webp","bridge":"assets/bridge.webp","trees":"assets/trees-bridge.jpg","waterfall":"assets/waterfall.webp","buddha":"assets/buddha.webp","hall":"assets/hall.webp","stairs":"assets/stairs.webp","zen":"assets/zen.webp","welcome":"assets/welcome.webp","temple":"assets/temple.webp","corridor":"assets/corridor.webp","heritage":"assets/heritage.webp","culture":"assets/culture.webp","museum":"assets/museum.webp","conference":"assets/conference.webp","history":"assets/history.webp"};
-function photo(key){if(!photos[key])return '';return '<a class="real" href="'+photoBase+photos[key]+'" target="_blank" rel="noopener"><img src="'+photoBase+photos[key]+'" alt="導覽實景照片" loading="lazy"><span>查看原圖　·　安東彌勒山導覽</span></a>'}
+function photo(key){if(!photos[key])return '';return '<a class="real" href="'+photoBase+photos[key]+'" target="_blank" rel="noopener"><img src="'+photoBase+photos[key]+'" alt="導覽實景照片" loading="eager"><span>查看原圖　·　安東彌勒山導覽</span></a>'}
 function directory(k){stopAuto();let info={stairs:['清水模與愿行柱','一樓大廳上方是懸臂式廊道與玻璃欄杆。清水模梁向外展開，圓柱留有模板接縫。'],zen:['禪苑與迎賢樓','主殿兩側的獨立建築，外牆有紅褐格柵與白色水平線條。施工照片供比對，現場開放情形依園區公告。'],huaien:['懷恩堂','獨立建築，不列入一般導覽路線。如有需要請向園區辦公室洽詢。']}[k];
 show(info[0],photo(k)+(k==='zen'?photo('welcome'):'')+'<p>'+info[1]+'</p>','園區補充導覽');if(k==='stairs')button('移動到一樓大廳',()=>jump(3),'primary');button('返回地圖',map)}
 function map(){show('參訪路線','<p class="muted">選站可直接移動。按「漫遊」沿橋前進，樓層與展館間以轉場銜接。</p>','參訪手札　'+visited.size+' / '+stops.length);
@@ -430,8 +436,8 @@ answers.forEach((s,j)=>button(s,e=>{if(j!==correct){e.currentTarget.textContent=
 
 let autoStop=null;
 $('task').onclick=$('mapBtn').onclick=map;$('guide').onclick=guide;$('home').onclick=()=>{jump(0);fp=false;$('camera').firstElementChild.classList.remove('on')};$('camera').onclick=changeView;$('auto').onclick=()=>{autoStop=null;toggleAuto()};
-$('help').onclick=()=>show('操作說明','<p>用 WASD 或左下搖桿移動。拖曳畫面或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，E 開啟本站導覽，C 與同行者聊天，R 返回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。用地圖切換樓層。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。導覽採教材摘要及裝置語音。</p>');
-$('avatar').onclick=()=>{show('我的角色','<label>同行暱稱<input id="nick" maxlength="12" autocomplete="off"></label><p>角色</p><div class="row" id="gender"></div><p>外套顏色</p>');$('nick').value=name;let sel=suit,kind=styleId;['男 (乾道)','女 (坤道)'].forEach((title,i)=>button(title,e=>{kind=i;$('gender').querySelectorAll('button').forEach(n=>n.classList.remove('active'));e.currentTarget.classList.add('active')},'item'+(kind===i?' active':''),$('gender')));outfits.forEach((s,i)=>button('<span style="border:1px solid #fff4;background:#'+colors[i].toString(16)+';border-radius:50%;width:19px;height:19px"></span>'+s,e=>{sel=i;body.querySelectorAll(':scope > .item').forEach(n=>n.classList.remove('active'));e.currentTarget.classList.add('active')},'item'+(i===sel?' active':'')));button('套用角色',()=>{name=$('nick').value.trim().slice(0,12)||name;styleId=kind;me.appearance(kind);suit=sel;me.coat.color.set(colors[sel]);save();hide();toast('已套用 '+outfits[suit]+' 外套')},'primary')};
+$('help').onclick=()=>show('操作說明','<p>用 WASD 或左下搖桿移動。拖曳畫面或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，E 開啟本站導覽，區網版按 C 與同行者聊天，R 返回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。用地圖切換樓層。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。導覽採教材摘要及裝置語音。</p>');
+$('avatar').onclick=()=>{show('我的角色','<label>同行暱稱<input id="nick" maxlength="12" autocomplete="off"></label><p>角色</p><div class="row" id="gender"></div><p>外套顏色</p>');$('nick').value=name;let sel=suit,kind=styleId;['男 (乾道)','女 (坤道)'].forEach((title,i)=>button(title,e=>{kind=i;$('gender').querySelectorAll('button').forEach(n=>n.classList.remove('active'));e.currentTarget.classList.add('active')},'item'+(kind===i?' active':''),$('gender')));outfits.forEach((s,i)=>button('<span style="border:1px solid #fff4;background:#'+colors[i].toString(16)+';border-radius:50%;width:19px;height:19px"></span>'+s,e=>{sel=i;body.querySelectorAll(':scope > .item').forEach(n=>n.classList.remove('active'));e.currentTarget.classList.add('active')},'item'+(i===sel?' active':'')));button('套用角色',()=>{name=$('nick').value.trim().slice(0,12)||name;styleId=kind;me.appearance(kind);suit=sel;me.coat.color.set(colors[sel]);save();hide();toast((kind?'坤道':'乾道')+' · '+outfits[suit]+' 外套')},'primary')};
 $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('目前瀏覽器不支援全螢幕')}};
 let audioCtx,volume,sound=false;
 $('audio').onclick=async()=>{try{if(!audioCtx){let a=audioCtx=new AudioContext(),buf=a.createBuffer(1,a.sampleRate*5,a.sampleRate),ch=buf.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=2*Math.random()-1;let noise=a.createBufferSource(),filter=a.createBiquadFilter();noise.buffer=buf;noise.loop=true;filter.type='lowpass';filter.frequency.value=1500;volume=a.createGain();volume.gain.value=.01;noise.connect(filter).connect(volume).connect(a.destination);noise.start();setInterval(()=>{if(!sound||station()>1||document.hidden)return;let b=a.createOscillator(),g=a.createGain(),t=a.currentTime;b.frequency.setValueAtTime(rr(1700,2200),t);b.frequency.exponentialRampToValueAtTime(3200,t+.18);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.018,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.22);b.connect(g).connect(a.destination);b.start(t);b.stop(t+.24)},7200)}
@@ -458,7 +464,7 @@ p.player.appearance(o.styleId===1?1:0);p.zone=o.zone||"out";p.player.coat.color.
 Object.assign(p,{name:o.name,tx:o.x,tz:o.z,face:o.face,seen:Date.now()})}
 function packet(){return {id,room,x:pos.x,z:pos.z,face,name,suit,styleId,zone,message:Date.now()-sent<13000?message:'',sent}}
 function refresh(){for(let [k,p] of peers)if(Date.now()-p.seen>6000){scene.remove(p.player.root);p.tag.material.map?.dispose();p.tag.material.dispose();p.player.coat.dispose();peers.delete(k)}
-$('count').textContent=(peers.size+1)+' 人';$('net').className='dot'+(network==='已連線'||peers.size?' online':'');let el=$('network');if(el)el.textContent=network+' · '+(1+peers.size)+' 人　'+[name,...[...peers.values()].map(p=>p.name)].join('、')}
+$('count').textContent=single?'單人':(peers.size+1)+' 人';$('net').className='dot'+(network==='已連線'||peers.size?' online':'');let el=$('network');if(el)el.textContent=network+' · '+(1+peers.size)+' 人　'+[name,...[...peers.values()].map(p=>p.name)].join('、')}
 function broadcast(){try{channel?.postMessage(packet())}catch{}}
 let inFlight=false;
 async function sync(){if(document.hidden||inFlight)return;inFlight=true;let ms=350;
@@ -467,11 +473,11 @@ else{network=single?'單人試玩':'本機分頁模式';if(!single)broadcast()}}
 catch{network='伺服器未連線，使用本機分頁';broadcast();ms=3000}
 finally{inFlight=false;refresh();setTimeout(sync,ms)}}
 try{if(!single)channel=new BroadcastChannel('andong-'+room);if(channel)channel.onmessage=e=>receive(e.data)}catch{}
-$('people').onclick=()=>{show('同行旅人','<p id="network"></p><p class="muted">'+(single?'公開試玩版支援單人探索。跨裝置同行請使用區網版。':local?'在同一瀏覽器再開啟一個遊戲分頁即可測試同行。跨裝置需要連線版。':'同一房間的旅人可互相看見、傳送短訊。僅限有權開啟此頁面的人加入。')+'</p><div id="roomlog"></div><form id="chat"><input aria-label="訊息" placeholder="向同行者問好" maxlength="80" required><button class="primary">送出</button></form>');if(single)$('chat').hidden=true;if(single)$('chat').style.display='none';refresh();for(let s of messages){let p=document.createElement('div');p.textContent=s;$('roomlog').append(p)}$('chat').onsubmit=e=>{e.preventDefault();let input=e.target.elements[0];if(!input.value.trim())return;message=input.value.trim();sent=Date.now();line(name,message);broadcast();input.value=''};if(!local)button('複製同行網址',async e=>{let target=e.currentTarget;try{await navigator.clipboard.writeText(location.href);target.textContent='已複製'}catch{let i=document.createElement('input');i.value=location.href;body.append(i);i.select()}})};
+$('people').onclick=()=>{show('同行旅人','<p id="network"></p><p class="muted">'+(single?'公開試玩版支援單人探索。跨裝置同行請使用區網版。':local?'在同一瀏覽器再開啟一個遊戲分頁即可測試同行。跨裝置需要連線版。':'同一房間的旅人可互相看見、傳送短訊。僅限有權開啟此頁面的人加入。')+'</p><div id="roomlog"></div><form id="chat"><input aria-label="訊息" placeholder="向同行者問好" maxlength="80" required><button class="primary">送出</button></form>');if(single)$('chat').style.display='none';refresh();for(let s of messages){let p=document.createElement('div');p.textContent=s;$('roomlog').append(p)}$('chat').onsubmit=e=>{e.preventDefault();let input=e.target.elements[0];if(!input.value.trim())return;message=input.value.trim();sent=Date.now();line(name,message);broadcast();input.value=''};if(!local)button('複製同行網址',async e=>{let target=e.currentTarget;try{await navigator.clipboard.writeText(location.href);target.textContent='已複製'}catch{let i=document.createElement('input');i.value=location.href;body.append(i);i.select()}})};
 function movePeers(dt){for(let p of peers.values()){p.player.root.visible=p.zone===zone;if(!p.player.root.visible)continue;let dx=p.tx-p.x,dz=p.tz-p.z,k=1-Math.exp(-dt*7);p.x+=dx*k;p.z+=dz*k;p.player.update(p.x,p.z,p.face,Math.hypot(dx,dz)*6,dt)}}
 let last=0,frame=0;
 function run(now){if(mobile&&frame&&now-last<31){requestAnimationFrame(run);return}let dt=min(.066,(now-last)/1000);last=now;tick(dt);if(auto&&autoStop!==null&&station()===autoStop&&pos.z<=stops[autoStop][1]+.1){stopAuto();autoStop=null;guide()}movePeers(dt);if(frame%4===0)mini();
 if(sound)volume.gain.setTargetAtTime(.004+.23*Math.exp(-abs(pos.z-18)/10),audioCtx.currentTime,.2);
 if(zone==="out")animateWater(dt,now/1000);if(!mobile&&zone==="out"&&pos.z>9&&frame%3===0)reflect();renderer.render(scene,cam);if(!frame){$('loader').hidden=true;renderer.domElement?.focus();setTimeout(sync,0)}frame++;requestAnimationFrame(run)}
-$('loading').textContent='正在繪製迎啟橋…';updateTask();requestAnimationFrame(run);
+$('loading').textContent='正在繪製迎啟橋…';if(single){$('people').setAttribute('aria-label','單人試玩說明');$('count').textContent='單人'}updateTask();requestAnimationFrame(run);
 </script></body></html>
