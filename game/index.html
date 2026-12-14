@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山 ｜ 雲遊山境</title>
 <meta name="author" content="宏教分壇 Harry Pottter">
-<meta name="version" content="4.0.2">
+<meta name="version" content="4.0.3">
 <meta name="description" content="從迎啟橋出發，步行探索安東彌勒山 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -92,7 +92,6 @@
 @media(max-width:380px){#entry .row{gap:8px}#forestMusic{padding:6px 9px;font-size:12px}}
 #entry #publicNotice:not([hidden]){display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.4;letter-spacing:0;color:#eaf8ed;margin:14px 0 0;cursor:pointer}
 #entry #joinWorld{accent-color:#efcb88;width:17px;height:17px;flex:none;margin:2px 0 0;padding:0;cursor:pointer}
-#publicNotice small{font-size:12px;color:#c4dad6}
 #hud #social,#hud.expanded #social{left:50%;right:auto;top:auto;bottom:0;flex-direction:row;transform:translateX(-50%);gap:12px;pointer-events:auto}
 #social .round{background:#102e32d9;border:1px solid #fffb;width:46px;height:46px}
 #social #mic.on{background:#1c7857;border-color:#b3f2ca}
@@ -124,10 +123,10 @@
 <div class="row"><img class="seal" alt="安東道場"><div><div class="small">安東彌勒山</div><h3>雲遊山境</h3></div><button id="forestMusic" type="button" title="迎啟晨光 · 山林登入曲" aria-pressed="false">♫ 播放音樂</button></div>
 <h2>從迎啟橋出發</h2><p>走過蓮花池，沿著階梯進入主殿。<br>16 處景點，隨時停下來聽一段故事。</p>
 <label for="visitorName">同行暱稱</label><input id="visitorName" maxlength="12" autocomplete="nickname" placeholder="請輸入暱稱">
-<label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區<br><small>公開暱稱與位置，連線者可能得知 IP。麥克風預設關閉。</small></span></label>
+<label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label>
 <button id="enter" class="primary" type="submit">以訪客身分進入</button>
 <div id="googleSign"></div><p id="accountNote">也可以使用 Google 帳號登入，再自訂暱稱。</p>
-<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.0.2</span></footer></form></section>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.0.3</span></footer></form></section>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
@@ -425,7 +424,7 @@ const guideData=[
     "photo": "buddha",
     "summary": "大肚能容，滿腔歡喜。",
     "facts": [
-      "高 180 公分、寬 200 公分",
+      "佛身高 180 公分、寬 200 公分 (不含石座)",
       "原石重 14 噸，雕後佛身約 9 噸，底下石座重 30 公噸",
       "五位孩童象徵福、祿、壽、喜、財"
     ],
@@ -718,35 +717,102 @@ function outerRoad(){
  for(let s of [-1,1]){cyl(gray,4*s,1.46,83.9,.21,2.92);cyl(gold,4*s,2.89,83.9,.26,.12)}
  corridorSign('迎 啟 橋',5.6,2.39,83.91);
 }
-// Sculpt the silhouette and depth in photo coordinates. The front uses the actual
-// guide photograph. The back is closed with a separate marble surface.
+// Metres. The guide gives width and height separately from the base.
+// Trace the photograph in its 480 x 360 coordinate system, then build
+// complementary front and reverse shells, meeting on the same contour.
 function jadeStatue(){
- const jade=mat(0xffe2c2,{roughness:.26,map:stone}),baseStone=mat(0xc6c2b8,{map:stone,flatShading:true});
- let seat=new T.IcosahedronGeometry(1,3),p=seat.attributes.position;
- for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i),n=.96+.04*sin(x*13+z*7)*cos(y*8);
-  p.setXYZ(i,x*2.25*n,clamp(y*1.04,-.56,.48),z*1.32*n)}
- seat.computeVertexNormals();mesh(seat,baseStone).position.set(0,2.98,2.14);
- for(let i=0;i<180;i++){let a=i*2.4,r=sqrt(rand());add(rough,i%4?slate:silver,1.65*sin(a)*r,3.475,2.12+r*cos(a)*.88,.09,.052,.079,a,false)}
- const outline=[[0,145,236],[17,124,266],[33,115,276],[47,97,280],[61,90,279],[77,84,273],[89,87,271],[103,99,268],[120,110,273],[139,101,276],[155,91,276],[170,83,272],[177,64,271],[188,60,278],[194,43,280],[202,24,280],[214,14,280],[230,10,281],[243,13,281],[253,22,280],[260,36,279],[265,56,279],[277,55,278],[286,72,277],[306,78,275],[320,73,275],[333,81,275],[350,85,274],[370,83,274],[390,91,273],[410,114,270],[431,122,264],[446,138,263],[462,168,264],[475,174,262],[480,195,256]];
- const w=mobile?96:190,h=mobile?60:116;
- let map=window.Image?new T.TextureLoader().load(mediaUrl('buddha.webp')):null;
- if(map){map.colorSpace=T.SRGBColorSpace;map.anisotropy=4}
- const front=map?mat(0xfff7e7,{map,emissiveMap:map,emissive:0x736658,roughness:.33,side:T.DoubleSide}):jade;
- for(let side of [1,-1]){
-  const geom=new T.PlaneGeometry(1,1,w,h),v=geom.attributes.position,uv=geom.attributes.uv;
-  for(let i=0;i<v.count;i++){
-   let x=16+uv.getX(i)*463,t=uv.getY(i),k=outline.findIndex(o=>o[0]>=x),a=outline[k-1],b=outline[k],f=(x-a[0])/(b[0]-a[0]);
-   let y=(a[1]*(1-f)+b[1]*f)*t+(a[2]*(1-f)+b[2]*f)*(1-t);
-   let lobe=(u,v,s,r)=>Math.exp(-(((x-u)/s)**2+((y-v)/r)**2));
-   let depth=sin(pi*t)**.39*(sin((x-16)/463*pi)**.36)*(.38+.23*lobe(231,54,47,47)+.28*lobe(229,144,108,65)+.39*lobe(288,225,130,54)+.3*lobe(68,182,51,110)+.16*lobe(376,126,64,75));
-   v.setXYZ(i,(x-240)*.00615,(280-y)*.00642,depth*side);uv.setXY(i,x/480,1-y/360)
-  }
-  geom.computeVertexNormals();if(side<0){let idx=geom.index.array;for(let k=0;k<idx.length;k+=3)[idx[k],idx[k+1]]=[idx[k+1],idx[k]];geom.computeVertexNormals()}
-  let obj=mesh(geom,side>0?front:jade);obj.position.set(0,3.51,2.18);obj.castShadow=true
+ const seat=new T.IcosahedronGeometry(1,6),p=seat.attributes.position;
+ const baseStone=mat(0xbababc,{map:stone,roughness:.88,bumpMap:stone,bumpScale:.024,flatShading:true});
+ for(let i=0;i<p.count;i++){
+  let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+  let n=1+.039*sin(x*13+z*7)*cos(y*8)+.018*sin(27*z+18*y)+.016*sin(15*x-11*y);
+  p.setXYZ(i,x*1.81*n,clamp(y*.88+.035*sin(16*x+7*z),-.54,.504),z*1.19*n)
  }
- box(walnut,0,3.63,3.11,.82,.243,.055);label('請勿觸摸',.72,.19,0,3.633,3.146);
- let key=new T.PointLight(0xfff2d8,14,7);key.position.set(-1.3,5.46,4.62);scene.add(key)
+ seat.computeVertexNormals();
+ let rockBase=mesh(seat,baseStone);rockBase.position.set(0,2.948,2.14);rockBase.castShadow=true;
+ let shadow=mesh(panel,shadowMat);shadow.position.set(0,2.431,2.14);shadow.rotation.x=-pi/2;shadow.scale.set(5.5,3.9,1);
+ for(let i=0;i<225;i++){
+  let a=i*2.4,r=sqrt(rand());
+  add(rough,i%8?slate:silver,1.31*sin(a)*r,3.452,2.14+.87*r*cos(a),.055,.035,.053,a,false)
+ }
+ const outline=[[20,176,187],[24,163,193],[28,147,254],[33,136,270],[40,130,275],[49,126,276],[55,112,276],[61,108,277],[64,96,277],[70,90,277],[79,90,276],[90,94,276],[105,102,275],[120,115,274],[131,114,273],[142,106,273],[159,93,270],[176,83,273],[180,66,275],[187,62,278],[193,66,278],[197,50,278],[202,44,278],[206,30,278],[212,20,278],[220,15,278],[230,12,278],[239,13,278],[247,17,278],[254,25,278],[259,37,278],[263,51,278],[264,61,278],[275,58,277],[283,63,276],[286,72,276],[304,80,274],[315,76,274],[322,78,273],[329,91,273],[340,92,273],[351,86,273],[362,85,272],[373,87,272],[390,94,270],[410,115,267],[420,121,262],[431,127,258],[441,133,259],[451,145,261],[462,173,260],[470,180,259],[477,184,257]];
+ const w=mobile?158:242,h=mobile?108:174;
+ const photo=window.Image?new T.TextureLoader().load(mediaUrl('buddha.webp')):null;
+ if(photo){photo.colorSpace=T.SRGBColorSpace;photo.anisotropy=4}
+ let veins=tex(512,512,(c,w,h)=>{
+  const data=c.createImageData(w,h);
+  for(let i=0;i<w*h;i++){
+   let x=i%w,y=i>>9,n=sin(x*.035+y*.052+1.3*sin(x*.024-y*.013)+.14*sin(y*.13+x*.086));
+   let v=8*n-21*Math.exp(-80*n*n)+3*sin(x*.064+y*.044);
+   data.data.set([236+v*.62,210+v,180+v*1.22,255],4*i)
+  }
+  c.putImageData(data,0,0)
+ });
+ let jade=new T.MeshPhysicalMaterial({map:veins,roughness:.36,clearcoat:.35,clearcoatRoughness:.29,emissive:0x3b2b19});
+ let front=photo?new T.MeshPhysicalMaterial({map:photo,roughness:.43,clearcoat:.21,clearcoatRoughness:.36,emissive:0x8a8078,emissiveMap:photo}):jade;
+ const beads=[[23,185],[38,187],[52,181],[65,173],[79,163],[90,151],[100,139],[106,129],[107,117]];
+ const shell=new T.PlaneGeometry(1,1,w,h),back=shell.clone(),uv=shell.attributes.uv;
+ let crown=Infinity;
+ function bounds(x){
+  let k=max(1,outline.findIndex(o=>o[0]>=x)),a=outline[k-1],b=outline[k],f=(x-a[0])/(b[0]-a[0]);
+  return [a[1]*(1-f)+b[1]*f,a[2]*(1-f)+b[2]*f]
+ }
+ const columns=Array.from({length:w+1},(_,j)=>{
+  let x=20+457*j/w,[y0,y1]=bounds(x);crown=min(crown,y0);return {x,y0,y1}
+ });
+ for(let i=0;i<uv.count;i++){
+  let j=i%(w+1),{x,y0,y1}=columns[j],t=uv.getY(i),y=y1+(y0-y1)*t;
+  // Round the silhouette using the nearest traced edge, including steep notches.
+  let edge=min(y-y0,y1-y,(x-20)*.8,(477-x)*.8);
+  for(let k=max(0,j-30);k<=min(w,j+30);k++){
+   let c=columns[k],dx=(x-c.x)*.8;
+   if(abs(dx)>=edge)continue;
+   edge=min(edge,sqrt(dx*dx+min((y-c.y0)**2,(y-c.y1)**2)))
+  }
+  const bump=(u,v,r,s)=>{let q=((x-u)/r)**2+((y-v)/s)**2;return q>6?0:Math.exp(-q)};
+  let head=bump(231,47,49,46),shoulder=bump(242,116,148,54),lap=bump(245,228,210,90);
+  let z=.13+.12*shoulder+.23*lap+.245*bump(228,145,95,57)+.206*bump(67,178,55,93)+.136*bump(382,130,61,60)+.135*bump(347,219,86,74);
+  // Smiling cheeks, nose, chin and the carved folds beneath the face.
+  if(y<108){
+   z+=.115*head+.038*bump(230,31,25,17)+.067*bump(230,42,7,8)+.035*bump(230,63,19,9);
+   for(let s of [-1,1])z+=.045*bump(230+s*15,47,10,9)-.025*bump(230+s*12,38,7,3)+.021*bump(230+s*12,33,11,3)+.031*bump(230+s*30,55,6,12);
+   z-=.033*bump(229,54-.021*(x-229)**2,12,2.8)+.017*bump(230,75-.009*(x-230)**2,27,2.8)
+  }
+  for(let [u,v] of [[185,72],[248,100],[272,66],[316,85],[359,98]]){
+   z+=.057*bump(u,v,12,12)+.052*bump(u,v+19,17,18)
+  }
+  z+=.074*bump(245,133,23,15)+.067*bump(383,132,29,20)+.041*bump(69,113,24,24);
+  for(let s of [-1,1])z+=.051*bump(246+s*16,154,7,19);
+  if(y>176){
+   for(let k=0;k<5;k++)z+=.052*bump(100-17*k,236+6*k,11-k,15-k)+.046*bump(199,202+17*k,20,7);
+   for(let k=0;k<3;k++)z+=.024*bump(324,208+22*k-.0038*(x-311)**2,80,6);
+   z+=.031*sin(.184*x+.08*y)*bump(153,217,28,54)
+  }
+  if(x<133)for(let [u,v] of beads)z+=.042*bump(u,v,7,7);
+  let rear=.16+.105*head+.31*shoulder+.315*lap+.072*bump(245,173,114,84);
+  rear+=.026*sin(.106*x+.036*y+.86*sin(.061*y))*bump(250,164,150,80)+.041*sin(.16*y+.017*x)*bump(245,237,158,44);
+  let curve=clamp(edge/(32+18*lap),0,1),rounding=sqrt(curve*(2-curve));
+  let mid=.06*lap-.036*head;
+  let X=(x-20)*2/457-1+.00144*(x-230)*bump(230,47,64,49);
+  let Y=(278-y)*1.8/(278-crown);
+  shell.attributes.position.setXYZ(i,X,Y,mid+rounding*z);
+  back.attributes.position.setXYZ(i,X,Y,mid-rounding*rear);
+  let u=x+7*clamp((y-192)/12,0,1)*clamp((52-x)/27,0,1);
+  uv.setXY(i,u/480,1-y/360);back.attributes.uv.setXY(i,x/480,y/301)
+ }
+ let idx=back.index.array;
+ for(let k=0;k<idx.length;k+=3)[idx[k],idx[k+1]]=[idx[k+1],idx[k]];
+ for(let geom of [shell,back]){
+  geom.computeVertexNormals();
+  let obj=mesh(geom,geom===shell?front:jade);
+  obj.name=geom===shell?'黃玉彌勒佛':'黃玉彌勒佛背面';
+  obj.position.set(0,3.464,2.14);obj.castShadow=true
+ }
+ let lacquer=mat(0x731521,{roughness:.44});
+ box(lacquer,0,3.446,3.144,.61,.165,.03);label('請 勿 觸 摸',.55,.14,0,3.446,3.165);
+ let key=new T.PointLight(0xfff1db,9,6.6);key.position.set(-1.48,5.56,4.52);scene.add(key)
 }
+
 function campus(){
  outerRoad();stairway(0);stairway(1);
  // Open, continuous decks with a view of the lake at the front and on both sides.
@@ -1172,7 +1238,7 @@ function stepTour(dt){
 }
 // Above eye-level obstructions stop the camera. Bridge railings and path
 // boundaries still stop a walker but no longer shorten the camera boom.
-let boom=4.48,eyeY=NaN,avatarVisible=true;
+let boom=cam.aspect<.8?3.86:4.48,eyeY=NaN,avatarVisible=true;
 function eyeHeight(){return styleId===1?1.53:1.63}
 function cameraBlocked(x,z,eye){
  let ax=abs(x);
@@ -1794,7 +1860,7 @@ async function connectWorld(host=true){
  }catch{fail()}
 }
 function neighbors(){
- show('同行旅人','<p id="network"></p><p class="muted">語音和文字會依角色距離顯示。3 公尺內最清楚，12 公尺外聽不到。按住空白鍵說話，或點麥克風持續開麥。連線透過 PeerJS 配對，其他連線者可能得知你的 IP。</p>');
+ show('同行旅人','<p id="network"></p><p class="muted">語音和文字會依角色距離顯示。3 公尺內最清楚，12 公尺外聽不到。按住空白鍵說話，或點麥克風持續開麥。線上園區會顯示暱稱與角色位置，麥克風預設關閉。透過 PeerJS 配對時，其他連線者可能得知你的 IP。</p>');
  refresh();
  if(single){
   button(onlineWanted?'切換單人探索':'加入線上園區',()=>{
@@ -2057,7 +2123,7 @@ function forestTheme(){
   else if(buffer&&!source){
    let node=a.createBufferSource(),gain=a.createGain();
    node.buffer=buffer;node.loop=true;node.connect(gain).connect(a.destination);
-   start=a.currentTime;gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.76,start+.45);
+   start=a.currentTime;gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(.24,start+3);
    node.start(start,offset);source={node,gain}
   }
   render()
