@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山 ｜ 雲遊山境</title>
+<meta name="author" content="宏教分壇 Harry Pottter">
+<meta name="version" content="4.0.1">
 <meta name="description" content="從迎啟橋出發，步行探索安東彌勒山 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -78,6 +80,11 @@
 #guide{max-width:85vw}
 @media(max-width:650px) and (orientation:portrait){#guide{max-width:100%}}
 @media(max-width:365px){.brand .seal{width:27px;height:27px}.brand h1{font-size:15px}.status{padding:0 6px}nav{gap:4px}}
+
+.credits{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:5px 12px;border-top:1px solid #ffffff30;margin-top:17px;padding-top:13px;color:#d3e3df;font-size:13px;line-height:1.6}
+.credits span:last-child{color:#f5d999;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.035em}
+@media(max-width:450px){.credits{justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:2px}}
+@media(max-height:540px){.credits{margin-top:8px;padding-top:7px;font-size:12px}}
 </style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區"></canvas><div class="shade"></div>
 <div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
@@ -94,7 +101,8 @@
 <h2>從迎啟橋出發</h2><p>走過蓮花池，沿著階梯進入主殿。<br>16 處景點，隨時停下來聽一段故事。</p>
 <label for="visitorName">同行暱稱</label><input id="visitorName" maxlength="12" autocomplete="nickname" placeholder="請輸入暱稱">
 <button id="enter" class="primary" type="submit">以訪客身分進入</button>
-<div id="googleSign"></div><p id="accountNote">也可以使用 Google 帳號登入，再自訂暱稱。</p></form></section>
+<div id="googleSign"></div><p id="accountNote">也可以使用 Google 帳號登入，再自訂暱稱。</p>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.0.1</span></footer></form></section>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
@@ -1414,6 +1422,7 @@ function photo(key){if(!photos[key])return '';return '<a class="real" href="'+ph
 $('task').onclick=$('mapBtn').onclick=map;$('guide').onclick=guide;$('home').onclick=()=>{walkTo(0);fp=false;$('camera').firstElementChild.classList.remove('on')};$('camera').onclick=changeView;$('auto').onclick=()=>{toggleAuto()};
 $('help').onclick=()=>{
 show('操作說明','<div id="settings"></div>'+'<p>左搖桿移動，右搖桿轉動視角。電腦使用 WASD。手機首次在場景或搖桿操作時會嘗試全螢幕，橫放自動收起遊戲選單。手機往上滑抬頭、往下滑低頭，往左右滑就向該方向轉。電腦可用滑鼠拖曳或按方向鍵環視，按住 Shift 快走。</p><p>按 V 切換第一、第三人稱，G 自動漫遊，M 查看地圖，E 開啟本站導覽，按 C 開啟多人同行，R 步行回起點。</p><p>沿 S 形橋走向觀瀑階梯，從水景左右兩側登階。主殿前方樓梯從左往右上樓。地圖可帶你步行到各站。每站答對一題即可收錄手札。</p><p class="muted">本版依導覽網站、安東道場參訪紀錄、《安東彌勒山整體意涵與母殿概述》、主殿區配置圖與屋頂剖面照片重建。動線、室內陳設與聲音為模擬，部分照片為建設期間紀錄。語音來自安東彌勒山原站的 Yui 配音。</p>');
+body.append(document.querySelector('#entry .credits').cloneNode(true));
 let settings=$('settings');button('山間天氣　'+modeNames[weatherMode]+'<em>切換</em>',weatherMenu,'item',settings);
 button('畫質　'+(lite?'省電流暢':'自動調整')+'<em>切換</em>',()=>{tune(lite?'auto':'eco');hide();toast(lite?'已切換省電流暢':'已恢復自動畫質')},'item',settings);
 button((displayFPS?'隱藏':'顯示')+'即時幀率'+(fpsSample?'　'+fpsSample+' FPS':''),()=>{displayFPS=!displayFPS;$('meter').hidden=!displayFPS;hide()},'item',settings)
