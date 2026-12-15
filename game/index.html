@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜新竹宗教園區・雲遊山境</title>
 <meta name="author" content="宏教分壇 Harry Pottter">
-<meta name="version" content="4.1.4">
+<meta name="version" content="4.1.5">
 <meta name="description" content="從迎啟橋出發，步行探索新竹宗教園區安東彌勒山的 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -207,10 +207,6 @@
 @media(max-width:900px) and (orientation:portrait){
  #hud.reading #mapBtn{left:auto;top:auto;bottom:37%;right:0;width:56px;height:56px}
 }
-#photoRow{display:flex;align-items:center;gap:10px;margin:15px 0 6px}
-#photoRow button{padding:9px 12px;border-radius:22px;background:#ffffff16;color:inherit;border:1px solid #f2d29366;font-size:14px}
-#faceSample{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 2px #efcf8b}
-#photoNote{display:block;line-height:1.55;margin-bottom:12px;opacity:.82}
 #photoFile[hidden]{display:none}
 #entry #accountNote[hidden]{display:none}
 
@@ -299,11 +295,20 @@
 @media(orientation:portrait) and (max-width:650px){
  #hud:not(.expanded):not(.reading):not(.typing)>.center:has(b){top:53px;bottom:auto!important;max-width:65vw}
 }
+
+/* One small, non-interactive balloon. It follows the guide in screen space. */
+#spoken{position:fixed;pointer-events:none;left:0;top:0;z-index:1;padding:8px 13px;color:#153632;background:#fff9eafa;border:1px solid #d8be8a;border-radius:17px;box-shadow:0 3px 14px #10262248;text-align:center;line-height:1.5;font-size:15px;font-weight:600;letter-spacing:.015em;text-wrap:balance;overflow-wrap:anywhere;will-change:transform}
+#spoken[hidden]{display:none}
+#spoken:after{content:"";position:absolute;width:11px;height:11px;left:var(--tail);bottom:-6px;background:#fff9ea;transform:translateX(-50%) rotate(45deg);border-right:1px solid #d8be8a;border-bottom:1px solid #d8be8a}
+#spoken:not([hidden])~#hud #caption{display:none}
+@media(max-width:800px),(max-height:540px){#spoken{font-size:14px;padding:7px 11px}}
+#selfStatus svg{width:19px;height:19px;vertical-align:middle;color:#fff3ce}
+#selfStatus svg+span:not(:empty){margin-left:6px}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-4.1.4.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-4.1.5.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}</style></head><body>
-<canvas id="view" aria-label="安東彌勒山 3D 園區，點一下以滑鼠環視，Esc 放開游標"></canvas><div class="shade"></div>
+<canvas id="view" aria-label="安東彌勒山 3D 園區，點一下以滑鼠環視，Esc 放開游標"></canvas><div class="shade"></div><div id="spoken" aria-hidden="true" hidden></div>
 <div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
 <nav><button class="status glass" id="people" title="同行旅人 (C)" aria-label="同行與聊天"><i class="dot" id="net"></i><span data-i="people"></span><span id="count">1 人</span></button><button class="round on" id="audio" aria-pressed="true" aria-label="開關環境音" title="關閉環境音" data-i="sound"></button><button class="round" id="full" aria-label="全螢幕" title="全螢幕" data-i="expand"></button><button class="round" id="help" title="操作說明 (H)" aria-label="操作說明" data-i="help"></button></nav></header>
 <button class="task" id="task"><span data-i="diamond"></span><span><span class="small" id="progress">參訪手札　0 / 16</span><strong id="mission">認識迎啟橋</strong></span></button>
@@ -332,7 +337,7 @@
 <label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label>
 <button disabled id="enter" class="primary" type="submit">正在載入園區…</button>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.1.4</span></footer></form></section>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.1.5</span></footer></form></section>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
