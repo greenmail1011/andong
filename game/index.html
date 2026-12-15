@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜新竹宗教園區・雲遊山境</title>
 <meta name="author" content="宏教分壇 Harry Pottter">
-<meta name="version" content="4.2.0">
+<meta name="version" content="4.2.1">
 <meta name="description" content="從迎啟橋出發，步行探索新竹宗教園區安東彌勒山的 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -47,11 +47,12 @@
 #aim{position:absolute;display:grid;place-items:center;right:0;bottom:111px;pointer-events:auto;touch-action:none;width:96px;height:96px;border-radius:50%;border:1px solid #fff9;background:#112f3552;box-shadow:inset 0 1px 18px #092b3436}
 #eyeNub{width:45%;height:45%;background:#ffffff80;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;color:#132e34}
 #gate{position:fixed;inset:0;z-index:6;display:grid;align-items:center;justify-items:start;overflow:auto;isolation:isolate;background:#112f31}
-#gate::before,#gate::after{content:"";position:fixed;inset:0;pointer-events:none}
-#gate::before{z-index:-2;background:url("../assets/andong-immersive-20261012.jpg") 50% 64%/cover no-repeat;transform-origin:50% 64%;animation:heroWelcome 20s linear infinite alternate;will-change:transform}
-#gate::after{z-index:-1;background:linear-gradient(90deg,#061f26e6,#0e2c3469 49%,#0e363810 85%)}
+#gateArt{position:fixed;inset:0;isolation:isolate;overflow:hidden;pointer-events:none;z-index:-1}
+#gateArt::before,#gateArt::after{content:"";position:absolute;inset:0;pointer-events:none}
+#gateArt::before{z-index:-2;background:url("../assets/andong-immersive-20261012.jpg") 50% 64%/cover no-repeat;transform-origin:50% 64%;animation:heroWelcome 20s linear infinite alternate;will-change:transform}
+#gateArt::after{z-index:-1;background:linear-gradient(90deg,#061f26e6,#0e2c3469 49%,#0e363810 85%)}
 @keyframes heroWelcome{from{transform:scale(1.02)}to{transform:scale(1.16)}}
-@media(prefers-reduced-motion:reduce){#gate::before{animation:none;will-change:auto}}
+@media(prefers-reduced-motion:reduce){#gateArt::before{animation:none;will-change:auto}}
 #gate[hidden]{display:none}#entry{width:min(450px,91vw);margin:30px 0 30px 8vw;padding:34px 36px 28px;color:#fff;display:block;background:linear-gradient(140deg,#102f33ed,#143538ca);backdrop-filter:blur(20px);box-shadow:0 18px 72px #041b2459;border-radius:24px;border:1px solid #fff4}
 #entry .row{gap:14px}#entry h2{font-size:clamp(26px,4.7vw,37px);letter-spacing:.15em;margin:22px 0 0;color:#fff3d6}
 #entry p{line-height:1.75;font-size:15px;color:#d8e7e3;margin:10px 0 22px}
@@ -315,7 +316,7 @@
 
 /* Let the aerial photo keep the centre of the frame. */
 #gate{justify-items:start;overflow-x:clip}
-#gate::before{background-position:50% 85%;transform-origin:50% 76%}
+#gateArt::before{background-position:50% 85%;transform-origin:50% 76%}
 #entry{margin:20px 0 20px clamp(24px,6.5vw,145px);width:clamp(328px,25vw,428px);padding:clamp(22px,2vw,34px);border-radius:23px}
 #entry h2{font-size:clamp(25px,2vw,34px);letter-spacing:.10em}
 #entry p{font-size:14px;line-height:1.65;text-wrap:pretty}
@@ -327,12 +328,12 @@
 #entry .primary{margin:8px 0 0}
 @media(max-width:1250px){
  #entry{margin-left:max(3vw,env(safe-area-inset-left));width:320px;padding:21px}
- #gate::before{left:10vw;background-position:50% 85%}
- #gate::after{background:linear-gradient(90deg,#102e30 11%,#09292760 35%,transparent 76%)}
+ #gateArt::before{left:10vw;background-position:50% 85%}
+ #gateArt::after{background:linear-gradient(90deg,#102e30 11%,#09292760 35%,transparent 76%)}
 }
 @media(max-width:1000px) and (orientation:landscape),(max-height:580px) and (orientation:landscape){
- #gate::before{left:20vw}
- #gate::after{background:linear-gradient(90deg,#102e30 20%,#09292752 44%,transparent 77%)}
+ #gateArt::before{left:20vw}
+ #gateArt::after{background:linear-gradient(90deg,#102e30 20%,#09292752 44%,transparent 77%)}
  #entry{width:clamp(273px,34vw,316px);margin:12px 0 12px max(env(safe-area-inset-left),2.4vw);padding:16px;border-radius:18px}
  #entry h2{font-size:23px;margin:12px 0 0}
  #entry p{font-size:13px;margin:6px 0 9px}
@@ -350,14 +351,15 @@
  #entry .credits{margin-top:10px;padding-top:7px;font-size:11px}
 }
 @media(max-width:710px) and (orientation:landscape){
- #gate::before{left:34vw}
- #gate::after{background:linear-gradient(90deg,#102e30 34%,transparent 54%)}
+ #gateArt::before{left:34vw}
+ #gateArt::after{background:linear-gradient(90deg,#102e30 34%,transparent 54%)}
 }
 @media(orientation:portrait) and (max-width:1250px),(max-aspect-ratio: 6/5) and (max-width:990px){
  #gate{grid-template-rows:minmax(185px,1fr) auto;justify-items:center;align-items:end;overflow:auto;background:#102e30}
- #gate::before,#gate::after{position:absolute;inset:0 0 -24px;grid-area:1/1}
- #gate::before{background-position:50% 93%;transform-origin:50% 78%}
- #gate::after{background:linear-gradient(transparent 74%,#102e3066 85%,#102e30 100%)}
+ #gateArt{position:relative;inset:auto;grid-area:1/1;place-self:stretch;min-height:0;margin-bottom:-14px}
+ #gate{grid-template-columns:minmax(0,1fr);overflow-x:hidden}
+ #gateArt::before{background-position:50% 93%;transform-origin:50% 78%}
+ #gateArt::after{background:linear-gradient(transparent 80%,#102e3055 90%,#102e30 100%)}
  #entry{grid-area:2/1;width:min(444px,calc(100% - 28px));margin:0 auto max(12px,env(safe-area-inset-bottom));padding:clamp(16px,5vw,24px);border-radius:22px;box-shadow:0 12px 30px #061f2438}
  #entry .credits{flex-flow:row wrap;justify-content:space-between;font-size:clamp(10px,3vw,12px);margin-top:13px;padding-top:10px}
  #entry h2{margin:10px 0 0;font-size:25px}
@@ -399,7 +401,7 @@
 }
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-4.2.0.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-4.2.1.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}</style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區，點地面步行，拖曳轉動視角，右鍵或 L 鎖定滑鼠，Esc 放開游標"></canvas><div class="shade"></div><div id="spoken" aria-hidden="true" hidden></div>
 <div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
@@ -423,14 +425,14 @@
 </form></section>
 <div id="selfStatus" hidden></div><div id="social"><button class="round" id="mic" aria-label="開啟麥克風" aria-pressed="false"></button><button class="round" id="typeChat" aria-controls="chat" aria-expanded="false" aria-label="附近打字聊天" title="附近打字聊天 (Enter)"><svg viewBox="0 0 24 24"><path d="M3 3h18v14H9l-6 4zM7 8h10m-10 4h6"/></svg></button></div>
 <div id="stick"><div id="nub"></div></div><div id="meter" hidden style="position:absolute;top:48%;left:0;background:#112e32bf;border-radius:6px;padding:4px 8px;font-size:13px">FPS</div><div id="toast" role="status"></div></div>
-<section id="gate"><form id="entry">
+<section id="gate"><div id="gateArt" aria-hidden="true"></div><form id="entry">
 <div class="row"><img class="seal" alt="安東道場"><div><div class="small">安東彌勒山</div><h3>雲遊山境</h3></div><button disabled id="forestMusic" type="button" title="迎啟晨光 · 山林登入曲" aria-pressed="false">♫ 播放音樂</button></div>
 <h2>從迎啟橋出發</h2><p>走進新竹宗教園區，沿著蓮花池參訪母殿。<br>16 處景點，隨時停下來聽一段故事。</p>
 <label for="visitorName">同行暱稱</label><input id="visitorName" maxlength="12" autocomplete="nickname" placeholder="請輸入暱稱">
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <button disabled id="enter" class="primary" type="submit">正在載入園區…</button>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.2.0</span></footer></form></section>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.2.1</span></footer></form></section>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
