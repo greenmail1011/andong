@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山 ｜ 雲遊山境</title>
 <meta name="author" content="宏教分壇 Harry Pottter">
-<meta name="version" content="4.0.11">
+<meta name="version" content="4.1.0">
 <meta name="description" content="從迎啟橋出發，步行探索安東彌勒山 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -34,7 +34,7 @@
 @media (orientation:landscape) and (max-height:540px),(orientation:landscape) and (pointer:coarse){
 #hud{inset:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #tools{display:grid;position:absolute;top:0;right:0;z-index:4;width:44px;height:44px;background:#102e3282}
-#hud:not(.expanded)>:is(header,#actions,#task,#mapBtn,.center,#meter){display:none!important}
+#hud:not(.expanded)>:is(header,#actions,#task,#meter){display:none!important}
 #hud:not(.expanded) #stick{opacity:.65}
 #hud.expanded nav{margin-right:54px}#stick{display:grid;pointer-events:auto;touch-action:none;position:absolute;place-items:center;bottom:4px;left:0;background:#122f3545;border:1px solid #fff9;border-radius:50%;width:86px;height:86px}#nub{width:43px;height:43px;border-radius:50%;background:#ffffff80;border:1px solid #fff}
 #mapBtn{top:57px;right:2px;left:auto;width:65px;height:65px}.legend{display:none}#task{top:53px}.center{bottom:4px;left:44%}.prompt{font-size:13px;gap:5px;padding:9px 12px}.prompt b{font-size:14px}.prompt kbd{display:none}
@@ -213,9 +213,84 @@
 #photoNote{display:block;line-height:1.55;margin-bottom:12px;opacity:.82}
 #photoFile[hidden]{display:none}
 #entry #accountNote[hidden]{display:none}
+
+/* Compact docent subtitles, independently scrollable details, full-frame photos. */
+#guideCard{border-radius:17px;box-shadow:0 6px 24px #001c2424;background:#092a2fe6}
+#guideBar{padding:6px 9px;flex-wrap:nowrap}
+#guideBar #foldGuide{font-size:14px;width:auto;min-width:47px;border-radius:16px;color:#fff2cc}
+#guideTitle{font-size:15px;line-height:1.28;overflow-wrap:anywhere}
+#guideBar #guideVoice{min-width:52px;padding:0 9px}
+#caption{padding:0 13px 10px;color:#fcf5e7;font-size:14px;line-height:1.46;letter-spacing:.02em}
+#guideCard:has(#guidePage:not([hidden])) #caption{display:none}
+#guidePage{min-height:0}
+#topics{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 8px}
+#topics button.item{flex:1 1 42%;margin:0;white-space:nowrap;justify-content:center;font-size:13px;padding:9px 6px;min-height:38px;border:1px solid #b0d4cc47;border-radius:12px;background:#a6d4c411;color:#d9f5eb}
+#topics button.item:first-child{background:#ffda921a;color:#ffe1a1}
+#topics button.item:hover{background:#ffffff24}
+#guidePage .real img,dialog .real img{display:block;width:100%;height:auto;min-height:0;max-height:min(31dvh,240px);object-fit:contain;background:#0a2023}
+#guidePage details{padding:6px 0;color:#ffe4ac}
+#guidePage summary{cursor:pointer;padding:6px 0}
+#hud.reading .center{display:none}
+#hud.reading #task{display:none}
+@media(pointer:coarse),(max-width:800px){
+ #hud{inset:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+ #hud #tools{display:grid;place-items:center;position:absolute;top:0;right:0;width:42px;height:42px;z-index:6;background:#0c2d31ce}
+ #hud:not(.expanded) #actions,#hud:not(.expanded) #task,#hud:not(.expanded) nav{display:none!important}
+ #hud.expanded #actions,#hud.expanded:has(#chatDock.history) #actions{position:absolute;display:flex;top:54px;bottom:auto;left:auto;right:0;transform:none;gap:14px;background:#0b292ef0;padding:12px 16px;border-radius:18px;width:max-content;z-index:5}
+ #hud.expanded nav{margin-right:51px}
+ #hud.expanded .brand,#hud.expanded #guideCard,#hud.expanded #mapBtn{display:none}
+ #hud.expanded header{display:flex;justify-content:flex-end}
+ #hud.expanded #task{display:flex;top:139px;font-size:13px}
+ #hud .center:not(:has(b)){display:none}
+ #hud:not(.expanded):not(.reading):not(.typing)>.center:has(b){display:grid!important;bottom:53px;left:50%;max-width:43vw}
+ #hud .center .prompt{display:flex;gap:4px;white-space:normal;letter-spacing:0;font-size:0;padding:8px 12px;min-height:38px;justify-content:center;width:auto}
+ #hud .center .prompt b{font-size:13px;border:0;padding:0}
+ #hud .center .prompt svg{display:none}
+ #hud:not(.expanded):not(.typing)>#mapBtn,#hud.reading:not(.expanded):not(.typing)>#mapBtn{display:block!important;width:43px;height:43px;top:50px;bottom:auto;right:0;left:auto;box-shadow:0 0 0 1px #ffefc4aa}
+ #hud #mapBtn .tag{display:none}
+ #hud #aim,#hud #stick{width:clamp(80px,22vw,96px);height:clamp(80px,22vw,96px);opacity:.8;bottom:3px}
+ #hud #aim:active,#hud #stick:active{opacity:1}
+ #hud #guideCard,#hud.reading:has(.history) #guideCard{left:0;top:0;width:min(351px,calc(100% - 53px));max-height:min(43dvh,calc(100% - 125px));z-index:4}
+ #hud.reading:not(.expanded) header,#hud.typing #guideCard{visibility:hidden}
+ #guideBar{gap:4px;padding:5px 6px 5px 11px}
+ #guideBar button{height:36px;width:36px}
+ #guideBar #guideVoice{font-size:13px;min-width:48px}
+ #guideTitle{font-size:14px}
+ #caption{font-size:13px;padding:0 11px 9px}
+ #guidePage{padding:0 10px 12px;font-size:14px}
+ #hud #toast{top:auto;bottom:24%;font-size:13px;padding:7px 12px;white-space:nowrap;pointer-events:none}
+ #hud.reading #toast{visibility:hidden}
+ #hud #social{gap:8px}
+ #hud #chatDock:not(.editing) #roomlog{max-height:54px;font-size:13px}
+ #hud #chatDock:not(.editing) #roomlog>div{padding:4px 8px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #hud .brand{margin-right:56px}
+ #hud:has(#chatDock.history):not(.typing) :is(#aim,#stick,#social){bottom:59px}
+ #hud:has(#chatDock.history):not(.typing):not(.expanded)>.center:has(b){bottom:109px}
+ #hud #guideCard:has(#guidePage:not([hidden])){width:100%;max-height:min(42dvh,calc(100% - 174px))}
+ #hud.reading:has(#guidePage:not([hidden])) #mapBtn{visibility:hidden}
+}
+@media(orientation:landscape) and (max-height:600px),(orientation:landscape) and (pointer:coarse){
+ #hud #guideCard,#hud.reading:has(.history) #guideCard{max-height:calc(100% - 107px);width:min(310px,41vw)}
+ #hud.reading:has(.history) #guideCard{max-height:calc(100% - 172px)}
+ #hud #guideCard:has(#guidePage[hidden]){width:min(345px,52vw);max-height:calc(100% - 95px)}
+ #hud.expanded #task{top:53px;max-width:37vw}
+ #hud.expanded .center{display:none}
+ #hud #aim,#hud #stick{width:78px;height:78px}
+ #topics button.item{font-size:12px;padding:6px 4px;min-height:34px}
+}
+#previewNote{display:block;margin:0 12px 10px;border-top:1px solid #f9deaa40;padding-top:6px;color:#eed6ac;line-height:1.4;font-size:12px}
+#guideCard.noted:has(#guidePage[hidden]) #previewNote{display:none}
+#guideCard:has(#guidePage[hidden]):not(.noted) #previewNote{animation:noteOut 6.5s both}
+@keyframes noteOut{0%,84%{opacity:1}100%{opacity:0}}
+@media(max-height:420px) and (orientation:landscape){
+ #hud #guideCard:not(:has(#guidePage[hidden])) #previewNote{display:none}
+ #hud #guideCard:has(#guidePage:not([hidden])) #guidePage:after{content:'園區搶先體驗中，部分 3D 景觀仍在細修，請以現場為準。';display:block;color:#eed6ac;font-size:12px}
+}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-4.0.11.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-4.1.0.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}</style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區"></canvas><div class="shade"></div>
 <div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
@@ -227,7 +302,7 @@
 <div id="aim" aria-label="視角搖桿"><div id="eyeNub" data-i="compass"></div></div>
 <aside id="guideCard" aria-label="景點介紹" hidden>
 <div id="guideBar"><strong id="guideTitle"></strong><button id="guideVoice">播放原聲導覽</button><button id="foldGuide" aria-label="收合介紹" aria-expanded="true">−</button><button id="dismissGuide" aria-label="關閉景點介紹" title="關閉景點介紹 (Esc)">×</button></div>
-<div id="guidePage"></div></aside>
+<div id="caption" aria-live="polite"></div><small id="previewNote">園區開放搶先體驗，部分 3D 景觀仍在細修，建築細節請以現場為準。</small><div id="guidePage" hidden></div></aside>
 <section id="chatDock" aria-label="附近聊天">
 <div id="roomlog" role="log" aria-label="聊天紀錄" aria-live="polite" tabindex="0"></div>
 <button type="button" id="chatLatest" hidden>↓ 新訊息</button>
@@ -246,7 +321,7 @@
 <label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label>
 <button disabled id="enter" class="primary" type="submit">正在載入園區…</button>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.0.11</span></footer></form></section>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.1.0</span></footer></form></section>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
