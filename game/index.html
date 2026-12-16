@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜新竹宗教園區・雲遊山境</title>
 <meta name="author" content="宏教分壇 Harry Pottter">
-<meta name="version" content="4.4.7">
+<meta name="version" content="4.4.8">
 <meta name="description" content="從迎啟橋出發，步行探索新竹宗教園區安東彌勒山的 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-4.4.7.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-4.4.8.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -487,6 +487,18 @@
 #hud.expanded #actions .act .round{width:clamp(34px,11vw,43px);height:clamp(34px,11vw,43px)}
 #panel:has(#wishBox){padding:17px}#wishBox canvas{max-height:25dvh}}
 @media(max-height:510px) and (orientation:landscape){#wishBox{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#panel:has(#wishBox){width:min(780px,95vw)}#wishBox canvas{max-height:48dvh}#wishBox .wishSend{grid-column:1/-1}}
+#panel:has(#motionGrid){width:min(386px,94vw);padding:22px;border-color:#f6da984d;background:linear-gradient(150deg,#1c4644fa,#0b272cf7)}
+#motionGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#motionGrid button{position:relative;display:grid;justify-items:center;align-items:center;min-height:82px;padding:10px 4px;border:1px solid #f8e9cb30;border-radius:15px;background:#ffffff0b;color:#fff9e8;font-size:15px;line-height:1.35}
+#motionGrid strong{font-weight:500;letter-spacing:.08em}
+#motionGrid span{font-size:29px;line-height:1.25}
+#motionGrid kbd{position:absolute;top:5px;right:7px;font:12px/1.4 system-ui;color:#d3dfda}
+#motionGrid button:last-child{grid-column:1/-1;grid-template-columns:auto auto;justify-content:center;gap:12px;min-height:55px;color:#ffe4a7;background:linear-gradient(105deg,#53455366,#36487680);border-color:#ffdb9570}
+#motionGrid button:disabled{opacity:.49;cursor:default}
+#motionGrid button:not(:disabled):is(:hover,:focus-visible,:active){border-color:#ffde9a;background:#ffdd9628;outline:none}
+#panel #motionHint{font-size:13px;line-height:1.55;text-align:center;color:#d0e0da;margin:12px 0 0}
+@media(pointer:coarse){#motionGrid kbd{display:none}}
+@media(max-height:470px){#panel:has(#motionGrid){width:min(560px,95vw);padding:12px 18px}#panel:has(#motionGrid) h2{margin:0 0 8px;font-size:20px}#panel:has(#motionGrid) #body>.small{display:none}#motionGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#motionGrid button{min-height:60px;padding:4px}#motionGrid span{font-size:23px}#motionGrid button:last-child{grid-column:span 2}}
 </style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區，點地面步行，拖曳轉動視角，右鍵或 L 鎖定滑鼠，Esc 放開游標"></canvas><div class="shade"></div><div id="spoken" aria-hidden="true" hidden></div>
 <div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
@@ -495,7 +507,7 @@
 <button id="mapBtn" title="選擇步行目的地 (M)" aria-label="選擇步行目的地"><canvas id="mini" width="320" height="320"></canvas><span class="walkLabel" id="walkLabel">步行</span></button>
 <button id="drawWords" hidden aria-keyshortcuts="T" title="抽老師的話 (T)" aria-haspopup="dialog">抽老師的話<kbd>T</kbd></button>
 <div class="center"><button class="prompt" id="guide" title="景點導覽 (E)"></button></div>
-<div id="actions"><button class="act" id="wish" aria-keyshortcuts="P" title="截圖許願 (P)"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c-.9 5-2.6 6.8-8 8 5.4 1.2 7.1 3 8 8 1.2-5 3-6.8 8-8-5-1.2-6.8-3-8-8ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg></span>許願</button><button class="act" id="bow" title="鞠躬 (B)" aria-keyshortcuts="B"><span class="round" data-i="bow"></span>鞠躬</button><button class="act" id="avatar"><span class="round" data-i="person"></span>角色</button><button class="act" id="camera" title="切換視角 (V)"><span class="round" data-i="eye"></span>視角</button><button class="act" id="auto" title="自動漫遊 (G)"><span class="round" data-i="walk"></span><span id="autoText">漫遊</span></button><button class="act" id="home" title="回到起點 (R)"><span class="round" data-i="home"></span>起點</button></div>
+<div id="actions"><button class="act" id="wish" aria-keyshortcuts="P" title="截圖許願 (P)"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c-.9 5-2.6 6.8-8 8 5.4 1.2 7.1 3 8 8 1.2-5 3-6.8 8-8-5-1.2-6.8-3-8-8ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg></span>許願</button><button class="act" id="bow" title="動作與煙火 (B、1～6)" aria-haspopup="dialog"><span class="round" data-i="bow"></span><span id="motionText">動作</span></button><button class="act" id="avatar"><span class="round" data-i="person"></span>角色</button><button class="act" id="camera" title="切換視角 (V)"><span class="round" data-i="eye"></span>視角</button><button class="act" id="auto" title="自動漫遊 (G)"><span class="round" data-i="walk"></span><span id="autoText">漫遊</span></button><button class="act" id="home" title="回到起點 (R)"><span class="round" data-i="home"></span>起點</button></div>
 <div id="aim" aria-label="視角搖桿"><div id="eyeNub" data-i="compass"></div></div>
 <aside id="guideCard" aria-label="景點介紹" hidden>
 <div id="guideBar"><strong id="guideTitle"></strong><button id="guideVoice">播放原聲導覽</button><button id="foldGuide" aria-label="收合介紹" aria-expanded="true">−</button><button id="dismissGuide" aria-label="關閉景點介紹" title="關閉景點介紹 (Esc)">×</button></div>
@@ -518,7 +530,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <button disabled id="enter" class="primary" type="submit">正在載入園區…</button>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.4.7</span></footer></form></section>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.4.8</span></footer></form></section>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
