@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜新竹宗教園區・雲遊山境 · 試玩版</title>
 <meta name="author" content="宏教分壇 Harry Pottter">
-<meta name="version" content="5.5.0">
+<meta name="version" content="5.6.0">
 <meta name="description" content="從迎啟橋出發，步行探索新竹宗教園區安東彌勒山的 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/v5.html">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-5.5.0.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-5.6.0.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -554,11 +554,21 @@
 #jadeNumber{font-size:11px;letter-spacing:.05em;color:#ffdf9e;margin-bottom:2px}
 #jadeLens #jadeLeave{padding:0 13px;font-size:14px;color:#ffdf9e;border:1px solid #ffe7ae5c}
 @media(max-height:490px){#jadeLens:not([hidden]){bottom:max(5px,env(safe-area-inset-bottom));padding:2px 4px}}
+#jadeSource:not([hidden]){position:fixed;inset:0;z-index:8;display:grid;justify-items:center;align-content:center;grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:max(10px,env(safe-area-inset-top)) 10px calc(86px + env(safe-area-inset-bottom));background:#10201ffd;color:#f8ebc9;cursor:pointer}
+#jadeImage{object-fit:contain;max-width:100%;width:100%;height:100%;min-height:0}
+#jadeSource small{font-size:clamp(11px,1.5vw,14px);text-align:center;letter-spacing:.055em}
+#jadeReal{color:#ffdf9e;padding:0 10px;font-size:14px}
+#jadeReal[aria-pressed=true]{background:#ffe5b3;color:#153939}
+#jadeSource:not([hidden])+#jadeLens #jadeNumber:after{content:' · 實景'}
+@media(max-width:410px){#jadeLens:not([hidden]){gap:0;padding-inline:3px}#jadeLens #jadeLeave,#jadeLens #jadeReal{padding:0 6px}#jadeLens span{min-width:103px;font-size:13px}}
+@media(max-height:490px){#jadeSource:not([hidden]){padding-bottom:calc(60px + env(safe-area-inset-bottom));gap:2px}}
 </style>
+<div id="jadeSource" hidden><img id="jadeImage" alt="龍華廳前的黃玉彌勒佛與五子實景"><small>2024.05.04　園區實拍　·　3D 側背面為推估</small></div>
 <div id="jadeLens" role="group" aria-label="黃玉彌勒佛近看" hidden>
 <button type="button" id="jadePrev" aria-label="上一個細節"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <span aria-live="polite"><small id="jadeNumber"></small><strong id="jadeSubject"></strong></span>
 <button type="button" id="jadeNext" aria-label="下一個細節"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" id="jadeReal" aria-pressed="false" aria-controls="jadeSource">原照</button>
 <button type="button" id="jadeLeave">返回</button>
 </div>
 <section id="gate"><div id="gateArt" aria-hidden="true"></div><form id="entry">
@@ -568,7 +578,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <div class="gateActions"><button disabled id="enter" class="primary" type="submit">正在載入園區…</button><button type="button" disabled id="jadeEntry" class="primary">入園步行賞佛</button></div>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v5.5.0 試玩版</span></footer></form></section>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v5.6.0 試玩版</span></footer></form></section>
 <dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
