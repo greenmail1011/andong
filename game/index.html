@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜新竹宗教園區・雲遊山境</title>
 <meta name="author" content="宏教分壇 Harry Pottter">
-<meta name="version" content="4.6.6">
+<meta name="version" content="4.6.7">
 <meta name="description" content="從迎啟橋出發，步行探索新竹宗教園區安東彌勒山的 16 處景點。聽原聲導覽、仰望老母殿穹頂，和朋友一起沿湖漫遊。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-4.6.6.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-4.6.7.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -581,10 +581,47 @@
  #hud #treeCards,#hud.reading #treeCards,#hud:not(.reading):has(.center b) #treeCards{top:61px;left:68%}
 }
 
+#soundTools{display:flex;align-items:center;gap:1px;border-radius:30px;background:#102e32db;border:1px solid #fff5;pointer-events:auto}
+#soundTools #audio{box-shadow:none;border:0}
+#mixButton{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 11px 0 8px;border-radius:0 24px 24px 0;font:600 13px system-ui;color:#ffedc4}
+#mixButton svg{width:18px;height:18px}
+#mixButton:hover{background:#ffffff18}
+#mixPercent,#audioPanel output,#entryPercent{font-variant-numeric:tabular-nums}
+#audioPanel{padding:22px;width:min(380px,calc(100vw - 28px));max-height:90dvh;overflow:auto;overscroll-behavior:contain;color:#fffaf0;background:linear-gradient(145deg,#173d40fa,#0d252bf9);border:1px solid #ecd5a96b;border-radius:22px;box-shadow:0 16px 58px #03191b77}
+#audioPanel::backdrop{background:#061b2138}
+#audioPanel h2{margin:0;font:600 21px/1.4 system-ui;letter-spacing:.11em;color:#fff0cf}
+#audioPanel .mixHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#audioPanel #muteAll{min-height:38px;border-radius:20px;padding:0 15px;border:1px solid #ffd99982;font-size:14px;color:#ffe0a3;background:#fff1}
+#audioPanel .mixLine{display:grid;grid-template-columns:1fr auto;align-items:center;margin:0;font-size:15px;letter-spacing:.04em;line-height:1.4}
+#audioPanel .mixHead+.mixLine{border-bottom:1px solid #fff3;padding-bottom:5px;margin-bottom:13px;font-weight:650}
+#audioPanel output,#entry #entryPercent{color:#ffe0a3;font:600 14px system-ui}
+#audioPanel input[type=range],#entry #entryLevel{display:block;appearance:auto;accent-color:#ffdb96;padding:0;margin:0;min-width:0;width:100%;height:37px;border:0;box-shadow:none;background:transparent;cursor:pointer;touch-action:pan-y;grid-column:1/-1}
+#audioPanel input:focus-visible,#entry #entryLevel:focus-visible{outline:2px solid #ffe2a8;outline-offset:1px}
+#audioPanel #mixStatus{margin:3px 0 12px;line-height:1.5;font-size:13px;color:#cee1dd}
+#audioPanel #mixDone{display:block;padding:10px;border:0;margin:0;background:#ffe1ab;color:#163a37;font-size:16px;text-align:center;font-weight:650;min-height:44px}
+#entry .entryVolume{display:grid;align-items:center;grid-template-columns:auto 1fr 40px;font-size:13px;gap:10px;margin:7px 0 0;color:#fff3d7}
+#entry #entryLevel{grid-column:2}
+#entry #entryPercent{text-align:right;font-size:13px}
+@media(pointer:coarse),(max-width:1150px){
+ #mixPercent{display:none}
+ #mixButton{min-width:35px;padding:0 9px 0 6px}
+}
+@media(max-width:415px){
+ #hud.expanded #guideToggle span{display:none}
+ #hud.expanded #guideToggle{min-width:40px;justify-content:center;padding:0 5px}
+ #hud.expanded nav{gap:4px;margin-right:46px}
+}
+@media(max-height:580px){
+ #entry #entryLevel{height:28px}
+ #entry .entryVolume{margin:0}
+ #audioPanel{padding:14px 19px}
+ #audioPanel input[type=range]{height:30px}
+ #audioPanel .mixHead{margin:0 0 4px}
+}
 </style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區，點地面步行，拖曳轉動視角，右鍵或 L 鎖定滑鼠，Esc 放開游標"></canvas><div class="shade"></div><div id="spoken" aria-hidden="true" hidden></div>
 <div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub">ANDONG · MAITREYA</div></div></div>
-<nav><button id="guideToggle" class="glass" role="switch" aria-label="靠近時自動導覽" aria-checked="true" title="靠近導覽員時自動播放"><span>自動導覽</span><i></i></button><button class="status glass" id="people" title="同行旅人 (C)" aria-label="同行旅人，選擇走到身旁"><i class="dot" id="net"></i><span data-i="people"></span><span id="count">1 人</span></button><button class="round on" id="audio" aria-pressed="true" aria-label="開關環境音" title="關閉環境音" data-i="sound"></button><button class="round" id="full" aria-label="全螢幕" title="全螢幕" data-i="expand"></button><button class="round" id="help" title="操作說明 (H)" aria-label="操作說明" data-i="help"></button></nav></header>
+<nav><button id="guideToggle" class="glass" role="switch" aria-label="靠近時自動導覽" aria-checked="true" title="靠近導覽員時自動播放"><span>自動導覽</span><i></i></button><button class="status glass" id="people" title="同行旅人 (C)" aria-label="同行旅人，選擇走到身旁"><i class="dot" id="net"></i><span data-i="people"></span><span id="count">1 人</span></button><div id="soundTools"><button class="round on" id="audio" aria-pressed="true" aria-label="開關園區聲音" title="全部靜音" data-i="sound"></button><button id="mixButton" aria-label="調整音量" aria-haspopup="dialog" aria-controls="audioPanel"><span id="mixPercent">100%</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button></div><button class="round" id="full" aria-label="全螢幕" title="全螢幕" data-i="expand"></button><button class="round" id="help" title="操作說明 (H)" aria-label="操作說明" data-i="help"></button></nav></header>
 <button class="task" id="task"><span data-i="diamond"></span><span><span class="small" id="progress">參訪手札　0 / 16</span><strong id="mission">認識迎啟橋</strong></span></button>
 <button id="mapBtn" title="選擇步行目的地 (M)" aria-label="選擇步行目的地"><canvas id="mini" width="320" height="320"></canvas><span class="walkLabel" id="walkLabel">步行</span></button>
 <button id="treeCards" hidden aria-haspopup="dialog" aria-keyshortcuts="F"><svg aria-hidden="true" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 13Q5 -2 17 2Q25 5 16 13"/><rect x="4" y="10" width="24" height="28" rx="3"/><circle cx="16" cy="14" r="1"/><path fill="currentColor" stroke="none" d="M16 18L18 24 24 26 18 28 16 34 14 28 8 26 14 24Z"/></svg><span><small>聖誕許願樹</small><strong id="treeCall">掛一張許願卡</strong></span><kbd>F</kbd><i aria-hidden="true">›</i></button>
@@ -608,13 +645,13 @@
 <div id="stick"><div id="nub"></div></div><div id="meter" hidden style="position:absolute;top:48%;left:0;background:#112e32bf;border-radius:6px;padding:4px 8px;font-size:13px">FPS</div><div id="toast" role="status"></div></div>
 <section id="gate"><div id="gateArt" aria-hidden="true"></div><form id="entry">
 <div class="row"><img class="seal" alt="安東道場"><div><div class="small">安東彌勒山</div><h3>雲遊山境</h3></div><button disabled id="forestMusic" type="button" title="迎啟晨光 · 山林登入曲" aria-pressed="false">♫ 播放音樂</button></div>
-<h2>從迎啟橋出發</h2><p>走進新竹宗教園區，沿著蓮花池參訪母殿。<br>16 處景點，隨時停下來聽一段故事。</p>
+<div class="entryVolume"><label for="entryLevel">總音量</label><input id="entryLevel" type="range" min="0" max="100" value="100"><output id="entryPercent" for="entryLevel">100%</output></div><h2>從迎啟橋出發</h2><p>走進新竹宗教園區，沿著蓮花池參訪母殿。<br>16 處景點，隨時停下來聽一段故事。</p>
 <label for="visitorName">同行暱稱</label><input id="visitorName" maxlength="12" autocomplete="nickname" placeholder="請輸入暱稱">
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <button disabled id="enter" class="primary" type="submit">正在載入園區…</button>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.6.6</span></footer></form></section>
-<dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
+<footer class="credits"><span>版權由宏教分壇 Harry Pottter 製作</span><span>版號 v4.6.7</span></footer></form></section>
+<dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">聖誕水晶琴</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-ambience">環境音效與腳步聲</label><output id="read-ambience" for="mix-ambience"></output><input id="mix-ambience" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-guide">導覽語音</label><output id="read-guide" for="mix-guide"></output><input id="mix-guide" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-visitors">旅人語音</label><output id="read-visitors" for="mix-visitors"></output><input id="mix-visitors" type="range" min="0" max="100" step="1"></div><p id="mixStatus"></p><button class="primary" id="mixDone">完成</button></dialog><dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
 document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
 (function(){
