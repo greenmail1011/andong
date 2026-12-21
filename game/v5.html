@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜新竹宗教園區・雲遊山境 · 試玩版</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="5.7.9">
+<meta name="version" content="5.7.10">
 <meta name="description" content="歡迎大家一同上線過耶誕！從迎啟橋出發，漫步雪景、聽水晶琴版《平安夜》，到白陽廣場的聖誕樹掛一張許願卡。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/v5.html">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.9.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.10.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -538,31 +538,103 @@
  #hud:has(#treeCards:not([hidden])) #toast{top:155px}
  #hud.reading #treeCards{left:57%}
 }
-#panel:has(#treeBook){background:#fffbef;border:1px solid #ecce97;color:#143e35;padding:23px;width:min(460px,94vw);max-height:92dvh;overscroll-behavior:contain}
-#panel:has(#treeBook) #close{color:#523b2a;background:#efe6d6}
-#panel:has(#treeBook) .small{color:#785025;letter-spacing:.08em}
-#panel:has(#treeBook) h2{font-size:23px;margin:5px 0 13px}
-#treeBook{font-size:16px;line-height:1.55}
-#treeBook :focus-visible{outline:3px solid #b16018;outline-offset:2px}
-#treeBook button,#treeBook select,#treeBook textarea{border-radius:12px;font-size:16px;min-height:44px;width:100%;font-family:inherit}
-#treeBook p.cardFine,#cardRows{font-size:14px;line-height:1.6;color:#4d6259;margin:10px 0}
+/* This dialog has its own scroll area and does not inherit the horizontal chat form. */
+#panel[open]:has(#treeBook){
+ --gutter:clamp(16px,4vw,26px);
+ --free:min(100dvh,var(--book-height,100dvh));
+ --edge:max(10px,env(safe-area-inset-top),env(safe-area-inset-bottom));
+ --side:max(10px,env(safe-area-inset-left),env(safe-area-inset-right));
+ position:fixed;top:calc(var(--book-top,0px) + var(--free)/2);bottom:auto;left:0;right:0;
+ transform:translateY(-50%);margin:0 auto;display:flex;flex-direction:column;
+ width:540px;max-width:calc(100vw - 2 * var(--side));height:auto;
+ max-height:calc(var(--free) - 2 * var(--edge));padding:0;overflow:hidden;
+ background:#fffbf1;border:1px solid #ead3a6;border-radius:22px;color:#153e35;
+ box-shadow:0 18px 72px #0d232e59;
+}
+#panel:has(#treeBook)::backdrop{background:#0a242b66}
+#panel:has(#treeBook) #body{display:flex;flex-direction:column;min-height:0;min-width:0}
+#panel:has(#treeBook) #close{color:#55412d;background:#efe9da;right:14px;top:14px;width:44px;height:44px}
+#panel:has(#treeBook) .small{margin:20px 64px 0 var(--gutter);font:600 13px/1.5 system-ui,sans-serif;color:#87602d;letter-spacing:.06em}
+#panel:has(#treeBook) h2{font-size:24px;letter-spacing:.06em;line-height:1.38;margin:4px 62px 0 var(--gutter)}
+#treeBook{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;scroll-padding:12px;
+ padding:16px var(--gutter) 20px;line-height:1.5;font-size:16px}
+#treeBook #cardForm{display:block;width:100%;min-width:0;margin:0}
+#treeBook :focus-visible{outline:3px solid #ab641e;outline-offset:2px}
+#treeBook :is(button,select,textarea){display:block;border-radius:12px;font:inherit;font-size:16px;min-height:46px;width:100%;min-width:0;max-width:100%}
+#treeBook button{padding:9px 8px;background:#eee9dc;font-weight:600;color:#224237;line-height:1.4}
+#treeBook .cardPair,#treeBook .cardActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#treeBook .cardMode{padding:4px;gap:4px;background:#efeadd;border-radius:15px;margin-bottom:16px}
+#treeBook .cardMode button{background:transparent;border-radius:11px;min-height:44px}
+#treeBook .cardMode button[aria-pressed=true],#treeBook button.cardMain{color:#fffdf6;background:#154b40}
+#treeBook .noteHeading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#treeBook #noteCount{font-size:14px;color:#52665e;font-variant-numeric:tabular-nums}
+#treeBook label{display:block;font-weight:600;min-width:0}
+#treeBook .cardFields,#treeBook #cardShare{min-width:0}
+#treeBook :is(select,textarea){background:#fffefa;color:#173d35;border:1px solid #c5c5b7;padding:10px 12px;margin:6px 0 0;user-select:text;-webkit-user-select:text;touch-action:auto}
+#treeBook select{cursor:pointer;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#treeBook textarea{cursor:text;line-height:1.55;resize:vertical;min-height:96px;max-height:36dvh}
+#treeBook textarea::placeholder{color:#75817b}
+#treeBook #cardRecipient{margin-bottom:14px}
+#treeBook .cardOptions{margin-top:15px}
+#treeBook p.cardFine,#cardRows{font-size:14px;line-height:1.6;color:#50635b;margin:10px 0 0;overflow-wrap:anywhere}
 #treeBook .cardFine:empty{display:none}
-#treeBook select,#treeBook textarea{display:block;background:white;color:#173d35;border:1px solid #c7c4b2;padding:9px;margin:4px 0 10px;user-select:text;cursor:auto}
-#treeBook textarea{resize:vertical;line-height:1.6}
-#treeBook .cardPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0 13px}
-#treeBook .cardPair label{min-width:0}
-#treeBook .cardPair select{margin-bottom:0}
-#treeBook button{background:#efe9da;font-weight:600;color:#224237}
-#treeBook button[aria-pressed=true],#treeBook button.cardMain{color:#fffbe9;background:#154b40}
+#treeBook .cardActions{grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin-top:19px;padding-top:16px;border-top:1px solid #e6ddc9;gap:10px}
 #treeBook button.cardMain{min-height:48px}
-#treeBook button.cardMain:disabled{opacity:.54;cursor:default}
+#treeBook button.cardMain:disabled{background:#d9e0d9;color:#4a6158;cursor:default;opacity:1}
+#treeBook #cardCancel{background:#eee9dc;text-decoration:none}
 #treeBook .cardMinor{background:transparent;text-decoration:underline;text-underline-offset:4px}
-#treeBook .cardRow{background:white;border:1px solid #ded3bd;border-left:7px solid #875637;text-align:left;padding:10px;margin-top:7px}
-#treeBook .consent{display:flex;align-items:flex-start;gap:10px;font-size:15px}
+#treeBook #cardBack{margin-top:12px}
+#treeBook .cardRow{background:white;border:1px solid #ded3bd;border-left:7px solid #875637;text-align:left;padding:10px;margin-top:7px;overflow-wrap:anywhere}
+#treeBook .consent{display:flex;align-items:flex-start;gap:10px;font-size:15px;cursor:pointer}
 #treeBook #cardConsent{width:22px;height:22px;flex:none;padding:0;margin:1px 0;accent-color:#164c3a;appearance:auto;display:block}
-#cardPreview{border-radius:13px;outline:1px solid #fce2a394;outline-offset:-6px;padding:20px 22px 14px;color:#fff9e8;text-align:center;margin:13px 0}
+#treeBook #cardNotice{color:#854b15;font-weight:500}
+#cardPreview{border-radius:14px;outline:1px solid #fce2a394;outline-offset:-6px;padding:18px 20px 12px;color:#fff9e8;text-align:center;margin:0 0 14px}
+#cardShare{margin-top:16px}
 #cardPreview small,#cardPreview span{color:#ffe3a4;font-size:15px}
-#cardMessage{margin:7px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 20px/1.6 'Songti TC','Noto Serif TC',serif;text-wrap:balance}
+#cardMessage{margin:6px 0 4px;white-space:pre-wrap;overflow-wrap:anywhere;font:600 20px/1.55 'Songti TC','Noto Serif TC',serif;text-wrap:balance}
+@media(hover:hover){
+ #treeBook button.cardMain:enabled:hover{background:#0d6250}
+ #treeBook .cardMode button[aria-pressed=false]:hover,#treeBook #cardCancel:hover{background:#e5ddcc}
+}
+@media(min-width:740px){
+ #panel[open]:has(#cardForm[data-public=yes]){width:812px}
+ #cardForm[data-public=yes] .cardLayout{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:24px}
+ #cardForm[data-public=yes] #cardShare{margin:0}
+ #cardForm[data-public=yes] .cardActions{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+ #panel:has(#treeBook) h2{font-size:22px}
+ #panel:has(#treeBook) .small{margin-top:16px}
+ #panel:has(#treeBook) #close{top:10px;right:10px}
+ #treeBook{padding-block:12px 16px}
+ #treeBook .cardOptions{gap:10px}
+ #treeBook .cardActions{gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+ #treeBook select{padding-inline:8px}
+ #treeBook button{padding-inline:4px}
+ #treeBook #cardMessage{font-size:18px}
+}
+@media(max-width:340px){
+ #treeBook .cardMode button,#treeBook .cardActions button{font-size:15px;letter-spacing:0}
+ #treeBook .cardActions{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+}
+@media(max-width:299px){
+ #treeBook .cardPair,#treeBook .cardActions{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-height:560px){
+ #panel:has(#treeBook) .small{display:none}
+ #panel:has(#treeBook) h2{margin-top:12px;font-size:21px}
+ #panel:has(#treeBook) #close{top:3px;right:9px}
+ #treeBook{padding-block:12px}
+ #treeBook .cardMode,#treeBook #cardRecipient{margin-bottom:10px}
+ #treeBook .cardActions,#treeBook .cardOptions{margin-top:10px}
+ #treeBook .cardActions{padding-top:10px}
+ #treeBook textarea{height:96px}
+}
+@media(min-width:650px) and (max-height:560px){
+ #panel[open]:has(#cardForm[data-public=no]){width:780px}
+ #cardForm[data-public=no] .cardFields{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+ #cardForm[data-public=no] .cardOptions{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;margin:0}
+}
 @media(pointer:coarse),(max-width:800px){
  #treeCards,#treeCards.inviting{top:3px;padding:7px 14px;gap:9px;border-radius:17px}
  #treeCards.inviting strong{font-size:17px}
@@ -573,7 +645,6 @@
  #hud.expanded #treeCards{display:none}
  #hud.reading #treeCards{top:calc(43dvh + 8px)}
  #hud:not(.reading):has(.center b) #treeCards{top:104px}
- #panel:has(#treeBook){padding:18px}
 }
 @media(orientation:landscape) and (max-height:540px), (pointer:coarse) and (orientation:landscape){
  #hud #treeCards,#hud.reading #treeCards,#hud:not(.reading):has(.center b) #treeCards{top:2px;left:55%}
@@ -712,7 +783,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <div class="gateActions"><button disabled id="enter" class="primary" type="submit">正在載入園區…</button><button type="button" disabled id="jadeEntry" class="primary">入園步行賞佛</button></div>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><span>版號 v5.7.9 試玩版</span></footer></form></section>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><span>版號 v5.7.10 試玩版</span></footer></form></section>
 <dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">聖誕水晶琴</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="聖誕歌曲清單">
  <div class="songHeading"><label for="songPick">聖誕歌曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
