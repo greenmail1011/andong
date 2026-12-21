@@ -583,6 +583,21 @@
  #hud #treeCards strong{font-size:15px}
  #hud #treeCards svg{width:20px;height:26px}
 }
+/* Leave the tree's star clear in the guided view and keep the masthead readable. */
+@media(min-width:1280px) and (pointer:fine) and (min-height:541px){
+ #hud #treeCards{top:0;left:46%}
+}
+@media(min-width:801px) and (max-width:1279px) and (pointer:fine) and (min-height:541px){
+ #hud #treeCards{top:70px;left:68%}
+ #hud #treeCards.inviting{gap:8px;padding:9px 14px}
+}
+@media(orientation:portrait) and (max-width:800px), (orientation:portrait) and (pointer:coarse){
+ #hud:not(.reading):not(:has(.center b)) #treeCards{top:56px}
+ #hud:not(.reading) #treeCards{left:48%}
+}
+@media(orientation:landscape) and (pointer:fine) and (min-width:801px) and (max-height:540px){
+ #hud #treeCards,#hud.reading #treeCards,#hud:not(.reading):has(.center b) #treeCards{top:61px;left:68%}
+}
 
 </style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區，點地面步行，拖曳轉動視角，右鍵或 L 鎖定滑鼠，Esc 放開游標"></canvas><div class="shade"></div><div id="spoken" aria-hidden="true" hidden></div>
