@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜雲遊山境・線上開放公測｜聖誕雙樹許願、餵麋鹿 · 試玩版</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="5.7.17">
+<meta name="version" content="5.7.18">
 <meta name="description" content="12/25 前，線上相約白陽廣場！用手機或電腦從迎啟橋出發，走進飄雪的安東彌勒山 3D 虛擬園區，在兩棵聖誕樹上掛卡片許願，還能親手餵麋鹿。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/v5.html">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.17.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.18.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -566,8 +566,6 @@
 #treeBook .cardMode{padding:4px;gap:4px;background:#efeadd;border-radius:15px;margin-bottom:16px}
 #treeBook .cardMode button{background:transparent;border-radius:11px;min-height:44px}
 #treeBook .cardMode button[aria-pressed=true],#treeBook button.cardMain{color:#fffdf6;background:#154b40}
-#treeBook .noteHeading{display:flex;align-items:center;justify-content:space-between;gap:6px}
-#treeBook #noteCount{font-size:14px;color:#52665e;font-variant-numeric:tabular-nums}
 #treeBook label{display:block;font-weight:600;min-width:0}
 #treeBook .cardFields,#treeBook #cardShare{min-width:0}
 #treeBook :is(select,textarea){background:#fffefa;color:#173d35;border:1px solid #c5c5b7;padding:10px 12px;margin:6px 0 0;user-select:text;-webkit-user-select:text;touch-action:auto}
@@ -584,9 +582,6 @@
 #treeBook #cardCancel{background:#eee9dc;text-decoration:none}
 #treeBook .cardMinor{background:transparent;text-decoration:underline;text-underline-offset:4px}
 #treeBook #cardBack{margin-top:12px}
-#treeBook .cardRow{background:white;border:1px solid #ded3bd;border-left:7px solid #875637;text-align:left;padding:10px;margin-top:7px;overflow-wrap:anywhere}
-#treeBook .consent{display:flex;align-items:flex-start;gap:10px;font-size:15px;cursor:pointer}
-#treeBook #cardConsent{width:22px;height:22px;flex:none;padding:0;margin:1px 0;accent-color:#164c3a;appearance:auto;display:block}
 #treeBook #cardNotice{color:#854b15;font-weight:500}
 #cardPreview{border-radius:14px;outline:1px solid #fce2a394;outline-offset:-6px;padding:18px 20px 12px;color:#fff9e8;text-align:center;margin:0 0 14px}
 #cardShare{margin-top:16px}
@@ -631,9 +626,6 @@
  #treeBook textarea{height:96px}
 }
 @media(min-width:650px) and (max-height:560px){
- #panel[open]:has(#cardForm[data-public=no]){width:780px}
- #cardForm[data-public=no] .cardFields{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
- #cardForm[data-public=no] .cardOptions{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;margin:0}
 }
 @media(pointer:coarse),(max-width:800px){
  #treeCards,#treeCards.inviting{top:3px;padding:7px 14px;gap:9px;border-radius:17px}
@@ -686,6 +678,24 @@
  #hud #feedDeer:disabled{top:132px;bottom:auto;font-size:14px;min-height:36px;padding:5px 12px;pointer-events:none}
  #feedDeer:disabled svg{width:20px;height:20px}
 }
+#treeBook .wallHead{display:grid;grid-template-columns:1fr 76px;gap:10px}
+#treeBook #wallSearch{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:12px 0 8px;padding:11px 14px;font:inherit;font-size:16px;color:#17423b;border:1px solid #cabf9f;background:white;border-radius:12px;user-select:text;-webkit-user-select:text;touch-action:auto}
+#treeBook .cardMode{margin-bottom:0}
+#treeBook #cardRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,208px),1fr));gap:12px;margin-bottom:12px}
+#treeBook button.wallCard{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#fffbef;padding:18px 16px 16px;gap:12px;outline:1px solid #fce2a380;outline-offset:-6px;box-shadow:0 3px 8px #5c461320;min-height:156px}
+#treeBook .wallCard strong{font:600 18px/1.55 'Songti TC','Noto Serif TC',serif;text-wrap:balance}
+#treeBook .wallCard :is(small,span){color:#ffedbc;font-size:14px;font-weight:500}
+#treeBook .wallCard:is(:hover,:focus-visible){outline:3px solid #d19834;outline-offset:1px}
+#treeBook #hanger{display:grid;grid-template-columns:repeat(3,46px);justify-content:center;gap:4px 14px;padding:32px 0 14px;margin-top:5px;background:linear-gradient(165deg,#27594c,#0b3b32);clip-path:polygon(50% 0,94% 13%,88% 13%,97% 40%,91% 40%,100% 70%,94% 70%,100% 100%,0 100%,6% 70%,0 70%,9% 40%,3% 40%,12% 13%,6% 13%)}
+#treeBook #hanger button{border-radius:50%;border:1px solid #ffebb788;background:#ffffff14;color:#fff9e6;font-size:15px;line-height:1}
+#treeBook #hanger button[aria-pressed=true]{background:#ffe0a3;box-shadow:0 0 12px #e4b361aa;color:#513519;border:2px solid white}
+#treeBook #hanger button:focus-visible{outline-color:white}
+#treeBook #hanger button:nth-child(1){transform:translateX(10px)}
+#treeBook #hanger button:nth-child(3){transform:translateX(-10px)}
+#treeBook #hanger button:nth-child(10){transform:translateX(-12px)}
+#treeBook #hanger button:nth-child(12){transform:translateX(12px)}
+@media(min-width:740px){#panel[open]:has(#wallSearch){width:812px}}
+@media(max-width:370px){#treeBook .cardMode button{font-size:14px}}
 
 #soundTools{display:flex;align-items:center;gap:1px;border-radius:30px;background:#102e32db;border:1px solid #fff5;pointer-events:auto}
 #soundTools #audio{box-shadow:none;border:0}
@@ -843,7 +853,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <div class="gateActions"><button disabled id="enter" class="primary" type="submit">正在載入園區…</button><button type="button" disabled id="jadeEntry" class="primary">入園步行賞佛</button></div>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.17 試玩版，查看更新紀錄"><b>v5.7.17 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.18 試玩版，查看更新紀錄"><b>v5.7.18 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
 <dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">聖誕水晶琴</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="聖誕歌曲清單">
  <div class="songHeading"><label for="songPick">聖誕歌曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
@@ -873,7 +883,8 @@ document.getElementById('view').addEventListener('webglcontextlost',()=>fail('�
 <dialog id="releaseNotes" aria-labelledby="releaseHeading">
 <header><div>雲遊山境 · 試玩版<h2 id="releaseHeading">更新紀錄</h2></div>
 <button type="button" id="releaseDismiss" aria-label="關閉更新紀錄" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
-<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.17</b><small>目前版本</small><time datetime="2026-12-22">2026/12/22</time></div><h3>入口新增更新紀錄</h3><p>點選入園頁下方的版號，就能回顧聖誕活動開放以來的每次更新。</p></li>
+<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.18</b><small>目前版本</small><time datetime="2026-12-22">2026/12/22</time></div><h3>聖誕許願牆</h3><p>從景點地圖或樹上看全園祝福。任選左樹、右樹和掛點，匿名公開掛卡。新卡離線後仍保留，可用祝福、對象或卡號搜尋。</p></li>
+<li><div><b>v5.7.17</b><time datetime="2026-12-22">2026/12/22</time></div><h3>入口新增更新紀錄</h3><p>點選入園頁下方的版號，就能回顧聖誕活動開放以來的每次更新。</p></li>
 <li><div><b>v5.7.16</b><time datetime="2026-12-22">2026/12/22</time></div><h3>雙樹許願，還能餵麋鹿</h3><p>兩棵聖誕樹分立白陽廣場兩側，從老母殿又能看見迎啟橋。靠近麋鹿，點牠或按 Q 就能餵食。</p></li>
 <li><div><b>v5.7.15</b><time datetime="2026-12-22">2026/12/22</time></div><h3>線上公測開放</h3><p>分享連結換上聖誕邀請圖，園區時鐘也加上「虛擬時間」標示。</p></li>
 <li><div><b>v5.7.14</b><time datetime="2026-12-22">2026/12/22</time></div><h3>相約在樹下集合</h3><p>打開景點地圖或線上名單，選「樹下集合」就能走到同一棵樹旁。園區從黃昏直接回到清晨，暫時隱藏夜景。</p></li>
