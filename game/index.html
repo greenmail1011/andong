@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜新竹宗教園區・雲遊山境</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="4.6.13">
+<meta name="version" content="4.6.14">
 <meta name="description" content="歡迎大家一同上線過耶誕！從迎啟橋出發，漫步雪景、聽水晶琴版《平安夜》，到白陽廣場的聖誕樹掛一張許願卡。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-4.6.13.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-4.6.14.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -718,7 +718,7 @@
 }
 </style></head><body>
 <canvas id="view" aria-label="安東彌勒山 3D 園區，點地面步行，拖曳轉動視角，右鍵或 L 鎖定滑鼠，Esc 放開游標"></canvas><div class="shade"></div><div id="spoken" aria-hidden="true" hidden></div>
-<div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub"><span class="parkLatin">ANDONG · MAITREYA</span><time id="parkClock" title="園區時間 ×6，每 4 小時過一天"></time></div></div></div>
+<div id="hud"><button class="round" id="tools" aria-label="顯示工具列" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><header><div class="brand"><img class="seal" alt="安東道場"><div><h1>安東彌勒山</h1><div class="sub"><span class="parkLatin">ANDONG · MAITREYA</span><time id="parkClock" title="園區時間 ×6，06:00 至 18:00，每 2 小時循環一次"></time></div></div></div>
 <nav><button id="guideToggle" class="glass" role="switch" aria-label="靠近時自動導覽" aria-checked="true" title="靠近導覽員時自動播放"><span>自動導覽</span><i></i></button><button class="status glass" id="people" title="同行旅人 (C)" aria-label="同行旅人，選擇走到身旁"><i class="dot" id="net"></i><span data-i="people"></span><span id="count">1 人</span></button><div id="soundTools"><button class="round on" id="audio" aria-pressed="true" aria-label="開關園區聲音" title="全部靜音" data-i="sound"></button><button id="mixButton" aria-label="調整音量" aria-haspopup="dialog" aria-controls="audioPanel"><span id="mixPercent">100%</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button></div><button class="round" id="full" aria-label="全螢幕" title="全螢幕" data-i="expand"></button><button class="round" id="help" title="操作說明 (H)" aria-label="操作說明" data-i="help"></button></nav></header>
 <button class="task" id="task"><span data-i="diamond"></span><span><span class="small" id="progress">參訪手札　0 / 16</span><strong id="mission">認識迎啟橋</strong></span></button>
 <button id="mapBtn" title="選擇步行目的地 (M)" aria-label="選擇步行目的地"><canvas id="mini" width="320" height="320"></canvas><span class="walkLabel" id="walkLabel">步行</span></button>
@@ -748,7 +748,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <button disabled id="enter" class="primary" type="submit">正在載入園區…</button>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><span>版號 v4.6.13</span></footer></form></section>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><span>版號 v4.6.14</span></footer></form></section>
 <dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">聖誕水晶琴</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="聖誕歌曲清單">
  <div class="songHeading"><label for="songPick">聖誕歌曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
