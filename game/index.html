@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜雲遊山境・線上開放公測｜聖誕雙樹許願、餵麋鹿</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="4.6.26">
+<meta name="version" content="4.6.27">
 <meta name="description" content="12/25 前，線上相約白陽廣場！用手機或電腦從迎啟橋出發，走進飄雪的安東彌勒山 3D 虛擬園區，在兩棵聖誕樹上掛卡片許願，還能親手餵麋鹿。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-4.6.26.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-4.6.27.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -948,7 +948,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <button disabled id="enter" class="primary" type="submit">正在載入園區…</button>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v4.6.26，查看更新紀錄"><b>v4.6.26</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v4.6.27，查看更新紀錄"><b>v4.6.27</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
 <dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">聖誕水晶琴</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="聖誕歌曲清單">
  <div class="songHeading"><label for="songPick">聖誕歌曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
@@ -978,7 +978,8 @@ document.getElementById('view').addEventListener('webglcontextlost',()=>fail('�
 <dialog id="releaseNotes" aria-labelledby="releaseHeading">
 <header><div>雲遊山境 · 正式版<h2 id="releaseHeading">更新紀錄</h2></div>
 <button type="button" id="releaseDismiss" aria-label="關閉更新紀錄" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
-<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v4.6.26</b><small>目前版本</small><time datetime="2026-12-25">2026/12/25</time></div><h3>二十位訪客結伴逛園區</h3><p>訪客增加到二十位，會彼此交談、三兩結伴沿各導覽點走動，白陽廣場維持三到五位。</p></li>
+<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v4.6.27</b><small>目前版本</small><time datetime="2026-12-25">2026/12/25</time></div><h3>煙火聲音更有氣勢</h3><p>爆炸聲與劈啪聲換新（音效由 elevenlabs.io 生成）。</p></li>
+<li><div><b>v4.6.26</b><time datetime="2026-12-25">2026/12/25</time></div><h3>二十位訪客結伴逛園區</h3><p>訪客增加到二十位，會彼此交談、三兩結伴沿各導覽點走動，白陽廣場維持三到五位。</p></li>
 <li><div><b>v4.6.25</b><time datetime="2026-12-25">2026/12/25</time></div><h3>煙火換成實錄聲音</h3><p>使用 CC0 授權的實際煙火爆裂錄音。</p></li>
 <li><div><b>v4.6.24</b><time datetime="2026-12-25">2026/12/25</time></div><h3>訪客都算在人數裡</h3><p>右上角與前賢名單裡的全園、分區人數，都包含十位訪客。旅伴換成自然的中英文名字，在附近打字聊天會回應（標示為虛擬旅伴）。</p></li>
 <li><div><b>v4.6.23</b><time datetime="2026-12-25">2026/12/25</time></div><h3>切到別的分頁也有聖誕歌</h3><p>聖誕配樂在背景分頁繼續播放，並照歌單換下一首。煙火聲重做，訪客改成分散行動、各自放煙火，並計入上線人數。</p></li>
