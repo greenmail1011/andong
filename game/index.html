@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>安東彌勒山｜雲遊山境・線上開放公測｜聖誕雙樹許願、餵麋鹿</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="4.6.19">
+<meta name="version" content="4.6.21">
 <meta name="description" content="12/25 前，線上相約白陽廣場！用手機或電腦從迎啟橋出發，走進飄雪的安東彌勒山 3D 虛擬園區，在兩棵聖誕樹上掛卡片許願，還能親手餵麋鹿。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261012.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-4.6.19.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-4.6.21.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -795,6 +795,28 @@
 #treeBook #stackCount{min-width:7.5em}
 @media(max-width:350px){#treeBook .stackNav{gap:3px}#treeBook .stackNav button{padding:6px;font-size:13px}#treeBook #stackCount{min-width:6.1em}}
 
+.plazaBar{position:absolute;z-index:4;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:5px;border-radius:26px;background:#103e3be0;border:1px solid #ffdb9399;box-shadow:0 4px 16px #13241866}
+.plazaBar button{display:flex;align-items:center;gap:5px;min-height:44px;padding:6px 12px;white-space:nowrap;color:#fff8e5;background:none;border:1px solid transparent;border-radius:21px;font:600 15px/1.3 system-ui;touch-action:manipulation}
+.plazaBar button span{font-size:20px}
+.plazaBar button:is(:hover,:focus-visible){background:#ffffff24}
+.plazaBar button:focus-visible{outline:2px solid #ffe6ae}
+.plazaBar button[aria-pressed=true]{background:#ffdb932e;border-color:#ffdb93}
+.plazaBar kbd{color:#ffe1a0;border:1px solid #ffdfa692;padding:1px 6px;border-radius:5px;font:600 13px system-ui}
+#deerFoods{bottom:calc(clamp(112px,19vh,172px) + 58px)}
+#santaMenu{bottom:clamp(112px,19vh,172px);background:linear-gradient(120deg,#932e40,#6d1a2a)}
+.plazaBar[hidden],#hud:is(.expanded,.typing,.reading) .plazaBar{display:none}
+@media(pointer:coarse),(max-width:800px){
+ .plazaBar kbd{display:none}
+ #deerFoods{bottom:calc(clamp(114px,21dvh,180px) + 56px);gap:2px}
+ #deerFoods button{flex-direction:column;gap:0;padding:4px 7px;min-width:52px;font-size:13px}
+ #santaMenu{bottom:clamp(114px,21dvh,180px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ #hud #deerFoods{bottom:106px}
+ #hud #deerFoods button{flex-direction:row}
+ #hud #santaMenu{bottom:57px}
+}
+
 #soundTools{display:flex;align-items:center;gap:1px;border-radius:30px;background:#102e32db;border:1px solid #fff5;pointer-events:auto}
 #soundTools #audio{box-shadow:none;border:0}
 #mixButton{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 11px 0 8px;border-radius:0 24px 24px 0;font:600 13px system-ui;color:#ffedc4}
@@ -894,6 +916,8 @@
 <nav><button id="guideToggle" class="glass" role="switch" aria-label="靠近時自動導覽" aria-checked="true" title="靠近導覽員時自動播放"><span>自動導覽</span><i></i></button><button class="status glass" id="people" title="同行旅人 (C)" aria-label="同行旅人，選擇走到身旁"><i class="dot" id="net"></i><span data-i="people"></span><span id="count">1 人</span></button><div id="soundTools"><button class="round on" id="audio" aria-pressed="true" aria-label="開關園區聲音" title="全部靜音" data-i="sound"></button><button id="mixButton" aria-label="調整音量" aria-haspopup="dialog" aria-controls="audioPanel"><span id="mixPercent">100%</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button></div><button class="round" id="full" aria-label="全螢幕" title="全螢幕" data-i="expand"></button><button class="round" id="help" title="操作說明 (H)" aria-label="操作說明" data-i="help"></button></nav></header>
 <button class="task" id="task"><span data-i="diamond"></span><span><span class="small" id="progress">參訪手札　0 / 16</span><strong id="mission">認識迎啟橋</strong></span></button>
 <button id="mapBtn" title="選擇步行目的地 (M)" aria-label="選擇步行目的地"><canvas id="mini" width="320" height="320"></canvas><span class="walkLabel" id="walkLabel">步行</span></button>
+<div id="deerFoods" class="plazaBar" role="group" aria-label="選擇飼料" hidden></div>
+<div id="santaMenu" class="plazaBar" role="group" aria-label="與聖誕老公公互動" hidden></div>
 <button type="button" id="feedDeer" hidden aria-keyshortcuts="Q"><svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true"><g fill="#ffcf7a"><circle cx="9" cy="12" r="3"/><circle cx="15" cy="8" r="3.6"/><circle cx="22" cy="12" r="3.5"/></g><path d="M3 15h26c-1 9-6 11-8 11H11c-4-1-7-5-8-11Z" fill="#fcf2d9"/><path d="M4 18h24" stroke="#bf713d" stroke-width="2"/></svg><strong id="feedLabel" aria-live="polite">餵麋鹿飼料</strong><kbd>Q</kbd></button>
 <button id="treeCards" hidden aria-haspopup="dialog" aria-keyshortcuts="F"><svg aria-hidden="true" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 13Q5 -2 17 2Q25 5 16 13"/><rect x="4" y="10" width="24" height="28" rx="3"/><circle cx="16" cy="14" r="1"/><path fill="currentColor" stroke="none" d="M16 18L18 24 24 26 18 28 16 34 14 28 8 26 14 24Z"/></svg><span><small>聖誕許願樹</small><strong id="treeCall">掛一張許願卡</strong></span><kbd>F</kbd><i aria-hidden="true">›</i></button>
 <button id="drawWords" hidden aria-keyshortcuts="T" title="抽老師的話 (T)" aria-haspopup="dialog">抽老師的話<kbd>T</kbd></button>
@@ -921,7 +945,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <button disabled id="enter" class="primary" type="submit">正在載入園區…</button>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v4.6.19，查看更新紀錄"><b>v4.6.19</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v4.6.21，查看更新紀錄"><b>v4.6.21</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
 <dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">聖誕水晶琴</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="聖誕歌曲清單">
  <div class="songHeading"><label for="songPick">聖誕歌曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
@@ -951,7 +975,9 @@ document.getElementById('view').addEventListener('webglcontextlost',()=>fail('�
 <dialog id="releaseNotes" aria-labelledby="releaseHeading">
 <header><div>雲遊山境 · 正式版<h2 id="releaseHeading">更新紀錄</h2></div>
 <button type="button" id="releaseDismiss" aria-label="關閉更新紀錄" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
-<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v4.6.19</b><small>目前版本</small><time datetime="2026-12-22">2026/12/22</time></div><h3>展開一張聖誕祝福</h3><p>點樹上閃著金光的「福」字卡或許願牆上的卡片，在眼前展開祝福。掛卡時優先選空位，同一處的卡片可以逐張翻閱。</p></li>
+<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v4.6.21</b><small>目前版本</small><time datetime="2026-12-25">2026/12/25</time></div><h3>白陽廣場營火晚會</h3><p>廣場中央生起營火，走近能聽見柴火劈啪聲。麋鹿有五種飼料可選，吃完各有不同反應。走近聖誕老公公，可以打招呼、擊掌、領禮物。</p></li>
+<li><div><b>v4.6.20</b><time datetime="2026-12-22">2026/12/22</time></div><h3>冬陽下的雪景</h3><p>雪花在陽光下飄落，迎啟橋與白陽廣場多了幾束暖光。老母殿的拜墊減為四圈，留出更寬的環形走道。</p></li>
+<li><div><b>v4.6.19</b><time datetime="2026-12-22">2026/12/22</time></div><h3>展開一張聖誕祝福</h3><p>點樹上閃著金光的「福」字卡或許願牆上的卡片，在眼前展開祝福。掛卡時優先選空位，同一處的卡片可以逐張翻閱。</p></li>
 <li><div><b>v4.6.18</b><time datetime="2026-12-22">2026/12/22</time></div><h3>聖誕許願牆</h3><p>從景點地圖或樹上看全園祝福。任選左樹、右樹和掛點，匿名公開掛卡。新卡離線後仍保留，可用祝福、對象或卡號搜尋。</p></li>
 <li><div><b>v4.6.17</b><time datetime="2026-12-22">2026/12/22</time></div><h3>入口新增更新紀錄</h3><p>點選入園頁下方的版號，就能回顧聖誕活動開放以來的每次更新。</p></li>
 <li><div><b>v4.6.16</b><time datetime="2026-12-22">2026/12/22</time></div><h3>雙樹許願，還能餵麋鹿</h3><p>兩棵聖誕樹分立白陽廣場兩側，從老母殿又能看見迎啟橋。靠近麋鹿，點牠或按 Q 就能餵食。</p></li>
