@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>雲遊山境｜最近的夜空，有點不一樣 🏮 · 試玩版</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="5.7.42">
+<meta name="version" content="5.7.43">
 <meta name="description" content="有空的時候，抬頭看看。想到什麼心願，就寫下來。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/v5.html">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261227.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.42.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.43.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -940,7 +940,7 @@
 <div id="deerFoods" class="plazaBar" role="group" aria-label="選擇飼料" hidden></div>
 <div id="santaMenu" class="plazaBar" role="group" aria-label="與聖誕老公公互動" hidden></div>
 <button type="button" id="feedDeer" hidden aria-keyshortcuts="Q"><svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true"><g fill="#ffcf7a"><circle cx="9" cy="12" r="3"/><circle cx="15" cy="8" r="3.6"/><circle cx="22" cy="12" r="3.5"/></g><path d="M3 15h26c-1 9-6 11-8 11H11c-4-1-7-5-8-11Z" fill="#fcf2d9"/><path d="M4 18h24" stroke="#bf713d" stroke-width="2"/></svg><strong id="feedLabel" aria-live="polite">餵麋鹿飼料</strong><kbd>Q</kbd></button>
-<button id="treeCards" hidden aria-haspopup="dialog" aria-keyshortcuts="F"><svg aria-hidden="true" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 13Q5 -2 17 2Q25 5 16 13"/><rect x="4" y="10" width="24" height="28" rx="3"/><circle cx="16" cy="14" r="1"/><path fill="currentColor" stroke="none" d="M16 18L18 24 24 26 18 28 16 34 14 28 8 26 14 24Z"/></svg><span><small>聖誕許願樹</small><strong id="treeCall">掛一張許願卡</strong></span><kbd>F</kbd><i aria-hidden="true">›</i></button>
+<button id="treeCards" hidden aria-haspopup="dialog" aria-keyshortcuts="F"><svg aria-hidden="true" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 13Q5 -2 17 2Q25 5 16 13"/><rect x="4" y="10" width="24" height="28" rx="3"/><circle cx="16" cy="14" r="1"/><path fill="currentColor" stroke="none" d="M16 18L18 24 24 26 18 28 16 34 14 28 8 26 14 24Z"/></svg><span><small>聖誕許願樹</small><strong id="treeCall">看看大家的祝福</strong></span><kbd>F</kbd><i aria-hidden="true">›</i></button>
 <button id="drawWords" hidden aria-keyshortcuts="T" title="抽老師的話 (T)" aria-haspopup="dialog">抽老師的話<kbd>T</kbd></button>
 <div class="center"><button class="prompt" id="guide" title="景點導覽 (E)"></button></div>
 <div id="actions"><button class="act" id="wish" aria-keyshortcuts="P" title="截圖許願 (P)"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c-.9 5-2.6 6.8-8 8 5.4 1.2 7.1 3 8 8 1.2-5 3-6.8 8-8-5-1.2-6.8-3-8-8ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg></span>許願</button><button class="act" id="bow" title="動作與煙火 (B、1～6)" aria-haspopup="dialog"><span class="round" data-i="bow"></span><span id="motionText">動作</span></button><button class="act" id="avatar"><span class="round" data-i="person"></span>角色</button><button class="act" id="camera" title="切換視角 (V)"><span class="round" data-i="eye"></span>視角</button><button class="act" id="auto" title="自動漫遊 (G)"><span class="round" data-i="walk"></span><span id="autoText">漫遊</span></button><button class="act" id="home" title="回到起點 (R)"><span class="round" data-i="home"></span>起點</button></div>
@@ -996,7 +996,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <div class="gateActions"><button disabled id="enter" class="primary" type="submit">正在載入園區…</button><button type="button" disabled id="jadeEntry" class="primary">入園步行賞佛</button></div>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.42 試玩版，查看更新紀錄"><b>v5.7.42 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.43 試玩版，查看更新紀錄"><b>v5.7.43 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
 <dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">聖誕水晶琴</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="跨年樂曲清單">
  <div class="songHeading"><label for="songPick">跨年樂曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
@@ -1026,7 +1026,8 @@ document.getElementById('view').addEventListener('webglcontextlost',()=>fail('�
 <dialog id="releaseNotes" aria-labelledby="releaseHeading">
 <header><div>雲遊山境 · 試玩版<h2 id="releaseHeading">更新紀錄</h2></div>
 <button type="button" id="releaseDismiss" aria-label="關閉更新紀錄" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
-<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.42</b><small>目前版本</small><time datetime="2026-12-28">2026/12/28</time></div><h3>跨年夜景</h3><p>跨年期間白天也看得到夜景，可切換回實際時間；放天燈合併成一個按鈕，可寫心願或直接放。</p></li>
+<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.43</b><small>目前版本</small><time datetime="2026-12-28">2026/12/28</time></div><h3>許願卡回來了</h3><p>修正共享許願卡與線上訪客連線，聖誕樹上的卡片重新顯示；聖誕許願已截止，卡片保留供觀看。</p></li>
+<li><div><b>v5.7.42</b><time datetime="2026-12-28">2026/12/28</time></div><h3>跨年夜景</h3><p>跨年期間白天也看得到夜景，可切換回實際時間；放天燈合併成一個按鈕，可寫心願或直接放。</p></li>
 <li><div><b>v5.7.41</b><time datetime="2026-12-28">2026/12/28</time></div><h3>老師的話</h3><p>廣場的好話籤改抽老師的話，附出處；右下按鈕不再蓋住工具列。</p></li>
 <li><div><b>v5.7.40</b><time datetime="2026-12-27">2026/12/27</time></div><h3>畫面更清爽</h3><p>拿掉集福蓋章與迎啟橋上的倒數布幕；手機左側可直接開關自動導覽。</p></li>
 <li><div><b>v5.7.39</b><time datetime="2026-12-27">2026/12/27</time></div><h3>跨年新樂曲</h3><p>換上四首新的跨年配樂：天燈祈願、燈火平安、心願升空、新年曙光；倒數改為天、時、分、秒。</p></li>
