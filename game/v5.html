@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>雲遊山境｜放一盞天燈，寫下你的新年心願 🏮 · 試玩版</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="5.7.61">
+<meta name="version" content="5.7.62">
 <meta name="description" content="跨年夜，滿天天燈升起。走進山上的夜色，也為自己放一盞。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/v5.html">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261227.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.61.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.62.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -996,7 +996,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <div class="gateActions"><button disabled id="enter" class="primary" type="submit">正在載入園區…</button><button type="button" disabled id="jadeEntry" class="primary">入園步行賞佛</button></div>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.61 試玩版，查看更新紀錄"><b>v5.7.61 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.62 試玩版，查看更新紀錄"><b>v5.7.62 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
 <dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">元旦音樂</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="元旦樂曲清單">
  <div class="songHeading"><label for="songPick">元旦樂曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
@@ -1011,7 +1011,7 @@
 </section>
 <div class="mixLine"><label for="mix-ambience">環境音效與腳步聲</label><output id="read-ambience" for="mix-ambience"></output><input id="mix-ambience" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-guide">導覽語音</label><output id="read-guide" for="mix-guide"></output><input id="mix-guide" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-visitors">旅人語音</label><output id="read-visitors" for="mix-visitors"></output><input id="mix-visitors" type="range" min="0" max="100" step="1"></div><p id="mixStatus"></p><button class="primary" id="mixDone">完成</button></dialog><dialog id="panel"><button id="close" class="round" data-i="close" aria-label="關閉"></button><div id="body"></div></dialog><div id="loader"><h2>安東彌勒山</h2><div id="loading" role="status">若畫面停在這裡，遊戲尚未啟動。<small>手機請用相機掃描 Mac 顯示的 QR Code，再用 Safari 開啟遊戲網址。檔案預覽可能無法執行 3D 遊戲。</small></div><button id="restart" class="primary" hidden>重新啟動</button></div>
 <script>
-document.querySelectorAll(".seal").forEach(el=>el.src=document.querySelector("link[rel=icon]").href);
+document.querySelectorAll(".seal").forEach(el=>el.src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjQwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCI+PHBhdGggZmlsbD0iIzg2MTgyNyIgZD0iTSA0MC42IDkwIEMgNDQgNDggNzggMTcgMTIxIDE3LjUgQyAxNjQgMTcuNiAyMDEuMiA1MyAyMDEgOTguNyBDIDIwMSAxMjcgMTg2IDE1MSAxNjQgMTY1IEwgMTYzIDE2MiBDIDE4NSAxNDYgMTk3IDEyNSAxOTcgOTguNCBDIDE5NyA1NyAxNjMuNSAyMi44IDEyMSAyMy4xIEMgODAgMjMuNCA0OC41IDUyIDQwLjYgOTAgWiBNIDQwLjQgMTExIEMgNDQgMTMxIDUzIDE0OCA3NCAxNjIgTCA3NCAxNjcgQyA1MiAxNTIgNDMuNCAxMzMgNDAuNCAxMTEgWiBNIDQwIDk2IEwgNDEgOTYgTCA0MSAxMDMgTCA0MCAxMDMgWiBNIDczIDE2NSBDIDc1IDE1NSA4NCAxNTIgOTIgMTQ4IEwgOTMgMTQ1IEwgOTcgMTQyIEwgOTkgMTM3IEwgMTA5IDEyNiBMIDEwMyAxMjIgTCAxMDQgMTE2IEwgMTAxIDExNCBMIDEwMiAxMTAgTCA5NyAxMDkgTCA5OSAxMDMgQyA5MSA5MCAxMDUgNzkgMTI0IDc5LjcgQyAxMzcgODAgMTQ1IDg5IDE0MiAxMDUgTCAxNDUgMTA2IEwgMTQ0IDExMiBDIDEyMCAxMTQgMTExIDEyMCAxMTUgMTM4IEwgMTEyIDEzMSBDIDEwNiAxMzUgMTAzIDE0MiA5NiAxNDUgTCA5MyAxNDkgQyA3OSAxNTUgNzUgMTU5IDc1IDE2NiBDIDc1IDE4MSA5MiAxODYgMTAwIDE3NCBDIDEwOSAxNjAgMTE0IDE0NCAxMjIgMTQyIEMgMTM1IDEzOCAxNDQgMTMwIDE1MS41IDExOS41IEwgMTU2LjUgMTM4IEMgMTQ5IDEzNCAxNDQgMTM3IDEzOCAxNDQgTCAxMTAgMTgxLjMgQyAxMDAgMTc4IDkzIDE3OCA4NyAxODUgTCA3MS41IDIwMC41IEwgNzYgMTg1IEMgNzYgMTgwIDcwIDE3MyA3MyAxNjUgWiBNIDcyLjYgMjE3IEMgNzAgMjExIDczIDIwNyA3NyAyMDMgTCA5NSAxODcgQyAxMDAgMTgyIDEwNSAxODYgMTEyIDE4OC41IEwgMTQ0LjUgMTQ2IEMgMTQ4LjQgMTQxLjMgMTUzLjcgMTQxLjYgMTU3IDE0Ni44IEwgMTc5IDE4NSBDIDE4NiAxNzggMTkzIDE3OCAxOTkgMTg3IEMgMjA2IDE5NyAyMTIgMjA4IDIxNiAyMTcgQyAyMTkgMjI0IDIxMyAyMjcgMjA4IDIyMSBMIDE5MS43IDIwMSBDIDE4NyAxOTYgMTg0IDIwMSAxODEgMjAxIEMgMTc2IDIwMiAxNzQgMTk5IDE3MSAxOTMgTCAxNTMuOCAxNTggQyAxNTEgMTUzIDE0OCAxNTQgMTQ2IDE1OSBMIDEyMi43IDIwOSBDIDEyMCAyMTUgMTE1IDIxNiAxMTEgMjEyIEwgMTA1IDIwNSBDIDEwMiAyMDEgMTAwIDIwMyA5OCAyMDYgTCA4MyAyMjQgQyA3NyAyMzEgNzQgMjI1IDcyLjYgMjE3IFoiLz48L3N2Zz4=");
 (function(){
 const msg=document.getElementById('loading'),loader=document.getElementById('loader'),retry=document.getElementById('restart');
 msg.textContent='正在啟動 3D 引擎…';
@@ -1026,7 +1026,8 @@ document.getElementById('view').addEventListener('webglcontextlost',()=>fail('�
 <dialog id="releaseNotes" aria-labelledby="releaseHeading">
 <header><div>雲遊山境 · 試玩版<h2 id="releaseHeading">更新紀錄</h2></div>
 <button type="button" id="releaseDismiss" aria-label="關閉更新紀錄" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
-<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.61</b><small>目前版本</small><time datetime="2027-01-01">2027/01/01</time></div><h3>後山環山步道照實景重做</h3><p>依實景影片加入彎道與上坡、石景平台、清水模圓塔、欄杆平台和下行石階。景點地圖可步行前往。</p></li>
+<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.62</b><small>目前版本</small><time datetime="2027-01-01">2027/01/01</time></div><h3>龍華廳山徽與環山步道</h3><p>龍華廳兩側換成立體金色山徽，後山石景依實景重作。沿途可看見林蔭、石板鋪面、圓塔與石階。</p></li>
+<li><div><b>v5.7.61</b><time datetime="2027-01-01">2027/01/01</time></div><h3>後山環山步道照實景重做</h3><p>依實景影片加入彎道與上坡、石景平台、清水模圓塔、欄杆平台和下行石階。景點地圖可步行前往。</p></li>
 <li><div><b>v5.7.60</b><time datetime="2027-01-01">2027/01/01</time></div><h3>白陽廣場</h3><p>廣場兩側恢復通行，園區回到自然天氣。想重溫聖誕祝福，可到景點地圖開啟「聖誕許願牆」。</p></li>
 <li><div><b>v5.7.59</b><time datetime="2027-01-01">2027/01/01</time></div><h3>迎啟橋入口動線</h3><p>入口導覽員移到右側欄杆旁，讓出橋中央的通道。靠近時仍可聽取導覽。</p></li>
 <li><div><b>v5.7.58</b><time datetime="2027-01-01">2027/01/01</time></div><h3>迎啟橋與白陽廣場</h3><p>撤下萬國旗、掛線與旗桿，保留元旦配樂和祈願天燈。</p></li>
