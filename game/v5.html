@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>雲遊山境｜放一盞天燈，寫下你的新年心願 🏮 · 試玩版</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="5.7.56">
+<meta name="version" content="5.7.57">
 <meta name="description" content="跨年夜，滿天天燈升起。走進山上的夜色，也為自己放一盞。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/v5.html">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261227.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.56.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.57.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -996,12 +996,12 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <div class="gateActions"><button disabled id="enter" class="primary" type="submit">正在載入園區…</button><button type="button" disabled id="jadeEntry" class="primary">入園步行賞佛</button></div>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.56 試玩版，查看更新紀錄"><b>v5.7.56 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
-<dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">聖誕水晶琴</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="跨年樂曲清單">
- <div class="songHeading"><label for="songPick">跨年樂曲清單</label><span id="songState" role="status"></span></div>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.57 試玩版，查看更新紀錄"><b>v5.7.57 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
+<dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">元旦音樂</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="元旦樂曲清單">
+ <div class="songHeading"><label for="songPick">元旦樂曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
   <button type="button" id="songBack" aria-label="上一首" title="上一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5L9 12l10 7Z"/></svg></button>
-  <select id="songPick" aria-label="跨年樂曲清單"></select>
+  <select id="songPick" aria-label="元旦樂曲清單"></select>
   <button type="button" id="songNext" aria-label="下一首" title="下一首"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7Z"/></svg></button>
  </div>
  <div class="songMode" role="group" aria-label="播放方式">
@@ -1026,7 +1026,8 @@ document.getElementById('view').addEventListener('webglcontextlost',()=>fail('�
 <dialog id="releaseNotes" aria-labelledby="releaseHeading">
 <header><div>雲遊山境 · 試玩版<h2 id="releaseHeading">更新紀錄</h2></div>
 <button type="button" id="releaseDismiss" aria-label="關閉更新紀錄" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
-<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.56</b><small>目前版本</small><time datetime="2027-01-01">2027/01/01</time></div><h3>暫停自動煙火秀</h3><p>白陽廣場與虛擬旅伴暫停自動施放煙火。訪客仍可手動放煙火，附近的旅人也能看見。</p></li>
+<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.57</b><small>目前版本</small><time datetime="2027-01-01">2027/01/01</time></div><h3>萬國旗迎新年</h3><p>迎啟橋與白陽廣場換上隨風飄動的萬國小國旗。元旦配樂《山園新年》和《晨曦花園之光》由 ElevenLabs 生成，可單曲循環或輪播。</p></li>
+<li><div><b>v5.7.56</b><time datetime="2027-01-01">2027/01/01</time></div><h3>暫停自動煙火秀</h3><p>白陽廣場與虛擬旅伴暫停自動施放煙火。訪客仍可手動放煙火，附近的旅人也能看見。</p></li>
 <li><div><b>v5.7.55</b><time datetime="2027-01-01">2027/01/01</time></div><h3>園區恢復台灣日夜</h3><p>依新竹每天的日出與日落時間切換晨昏。白天放煙火仍看得到陽光，入夜後橋燈和螢火蟲自然亮起。</p></li>
 <li><div><b>v5.7.54</b><time datetime="2027-01-01">2027/01/01</time></div><h3>月亮掛得更高</h3><p>靠近母殿時也看得到大月亮。</p></li>
 <li><div><b>v5.7.53</b><time datetime="2026-12-31">2026/12/31</time></div><h3>零點煙火加倍盛大</h3><p>零點時左右兩側加放煙火。</p></li>
@@ -1074,7 +1075,7 @@ document.getElementById('view').addEventListener('webglcontextlost',()=>fail('�
 <li><div><b>v5.7.11</b><time datetime="2026-12-22">2026/12/22</time></div><h3>園區有了自己的時間</h3><p>虛擬時間以現實的六倍速度前進，光線與步道燈隨時間變化。</p></li>
 <li><div><b>v5.7.10</b><time datetime="2026-12-21">2026/12/21</time></div><h3>許願卡更好填寫</h3><p>調整手機與電腦的許願表單排版，也為聖誕老人換上三段笑聲。</p></li>
 <li><div><b>v5.7.9</b><time datetime="2026-12-21">2026/12/21</time></div><h3>四隻麋鹿來到白陽廣場</h3><p>聖誕老人會揮手、放聲大笑，麋鹿會散步、低頭做出吃草的動作。</p></li>
-<li><div><b>v5.7.8</b><time datetime="2026-12-21">2026/12/21</time></div><h3>跨年樂曲清單</h3><p>從〈鈴兒響叮噹〉開始，選擇單曲循環或多曲輪播。右側視角搖桿改為按需開啟。</p></li>
+<li><div><b>v5.7.8</b><time datetime="2026-12-21">2026/12/21</time></div><h3>聖誕歌曲清單</h3><p>從〈鈴兒響叮噹〉開始，選擇單曲循環或多曲輪播。右側視角搖桿改為按需開啟。</p></li>
 <li><div><b>v5.7.7</b><time datetime="2026-12-21">2026/12/21</time></div><h3>自由調整音量</h3><p>用拉桿分別調整音樂、環境音、導覽和附近旅人的語音。</p></li>
 <li><div><b>v5.7.6</b><time datetime="2026-12-21">2026/12/21</time></div><h3>走近聖誕樹，收到許願邀請</h3><p>靠近廣場時會出現掛卡提示，背景音樂也換成輕柔的水晶琴。</p></li>
 <li><div><b>v5.7.5</b><time datetime="2026-12-21">2026/12/21</time></div><h3>掛上第一張許願卡</h3><p>可以寫下只有自己看得到的心願，也可以選一句祝福，匿名分享給其他旅人。</p></li>
