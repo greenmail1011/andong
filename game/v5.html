@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="安東彌勒山"><meta name="theme-color" content="#153835"><title>雲遊山境｜放一盞天燈，寫下你的新年心願 🏮 · 試玩版</title>
 <meta name="author" content="安東彌勒山 總壇多媒體組">
-<meta name="version" content="5.7.59">
+<meta name="version" content="5.7.60">
 <meta name="description" content="跨年夜，滿天天燈升起。走進山上的夜色，也為自己放一盞。">
 <link rel="canonical" href="https://greenmail1011.github.io/andong/game/v5.html">
 <meta name="robots" content="max-image-preview:large">
@@ -456,7 +456,7 @@
 @media(max-width:420px){#panel:has(#travelerList){padding:22px 16px}.meetRow{padding:10px}}
 </style><link rel="preload" href="../assets/andong-immersive-20261227.jpg" as="image" fetchpriority="high">
 
-<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.59.js"></script>
+<script defer src="./three-r165.js"></script><script defer src="./walk-5.7.60.js"></script>
 <style>#loader{z-index:5}#loader:has(#restart:not([hidden])){z-index:12}#entry button:disabled{opacity:.7}#walkLabel{font-variant-numeric:tabular-nums}
 #walkSearch~.meetRow>span{display:block;overflow-wrap:anywhere}
 @media(pointer:coarse),(max-width:800px){
@@ -940,7 +940,7 @@
 <div id="deerFoods" class="plazaBar" role="group" aria-label="選擇飼料" hidden></div>
 <div id="santaMenu" class="plazaBar" role="group" aria-label="與聖誕老公公互動" hidden></div>
 <button type="button" id="feedDeer" hidden aria-keyshortcuts="Q"><svg viewBox="0 0 32 32" width="25" height="25" aria-hidden="true"><g fill="#ffcf7a"><circle cx="9" cy="12" r="3"/><circle cx="15" cy="8" r="3.6"/><circle cx="22" cy="12" r="3.5"/></g><path d="M3 15h26c-1 9-6 11-8 11H11c-4-1-7-5-8-11Z" fill="#fcf2d9"/><path d="M4 18h24" stroke="#bf713d" stroke-width="2"/></svg><strong id="feedLabel" aria-live="polite">餵麋鹿飼料</strong><kbd>Q</kbd></button>
-<button id="treeCards" hidden aria-haspopup="dialog" aria-keyshortcuts="F"><svg aria-hidden="true" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 13Q5 -2 17 2Q25 5 16 13"/><rect x="4" y="10" width="24" height="28" rx="3"/><circle cx="16" cy="14" r="1"/><path fill="currentColor" stroke="none" d="M16 18L18 24 24 26 18 28 16 34 14 28 8 26 14 24Z"/></svg><span><small>聖誕許願樹</small><strong id="treeCall">看看大家的祝福</strong></span><kbd>F</kbd><i aria-hidden="true">›</i></button>
+<button id="treeCards" hidden aria-haspopup="dialog" aria-keyshortcuts="F"><svg aria-hidden="true" viewBox="0 0 32 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 13Q5 -2 17 2Q25 5 16 13"/><rect x="4" y="10" width="24" height="28" rx="3"/><circle cx="16" cy="14" r="1"/><path fill="currentColor" stroke="none" d="M16 18L18 24 24 26 18 28 16 34 14 28 8 26 14 24Z"/></svg><span><small>白陽廣場</small><strong id="treeCall">看看大家的祝福</strong></span><kbd>F</kbd><i aria-hidden="true">›</i></button>
 <button id="drawWords" hidden aria-keyshortcuts="T" title="抽老師的話 (T)" aria-haspopup="dialog">抽老師的話<kbd>T</kbd></button>
 <div class="center"><button class="prompt" id="guide" title="景點導覽 (E)"></button></div>
 <div id="actions"><button class="act" id="wish" aria-keyshortcuts="P" title="截圖許願 (P)"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c-.9 5-2.6 6.8-8 8 5.4 1.2 7.1 3 8 8 1.2-5 3-6.8 8-8-5-1.2-6.8-3-8-8ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/></svg></span>許願</button><button class="act" id="bow" title="動作與煙火 (B、1～6)" aria-haspopup="dialog"><span class="round" data-i="bow"></span><span id="motionText">動作</span></button><button class="act" id="avatar"><span class="round" data-i="person"></span>角色</button><button class="act" id="camera" title="切換視角 (V)"><span class="round" data-i="eye"></span>視角</button><button class="act" id="auto" title="自動漫遊 (G)"><span class="round" data-i="walk"></span><span id="autoText">漫遊</span></button><button class="act" id="home" title="回到起點 (R)"><span class="round" data-i="home"></span>起點</button></div>
@@ -996,7 +996,7 @@
 <div class="joinOptions"><label id="publicNotice"><input type="checkbox" id="joinWorld" checked><span>自動加入線上園區</span></label><label for="gateGuide"><input type="checkbox" id="gateGuide" role="switch" checked>靠近自動導覽</label></div>
 <div class="gateActions"><button disabled id="enter" class="primary" type="submit">正在載入園區…</button><button type="button" disabled id="jadeEntry" class="primary">入園步行賞佛</button></div>
 <div id="googleSign" hidden></div><p id="accountNote" hidden></p>
-<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.59 試玩版，查看更新紀錄"><b>v5.7.59 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
+<footer class="credits"><span><strong>安東彌勒山 總壇多媒體組</strong> 版權所有</span><button type="button" id="versionInfo" aria-controls="releaseNotes" aria-haspopup="dialog" aria-label="版號 v5.7.60 試玩版，查看更新紀錄"><b>v5.7.60 試玩版</b> 更新紀錄<svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></footer></form></section>
 <dialog id="audioPanel" aria-labelledby="mixTitle"><div class="mixHead"><h2 id="mixTitle">音量設定</h2><button id="muteAll"></button></div><div class="mixLine"><label for="mix-master">總音量</label><output id="read-master" for="mix-master"></output><input id="mix-master" type="range" min="0" max="100" step="1"></div><div class="mixLine"><label for="mix-music">元旦音樂</label><output id="read-music" for="mix-music"></output><input id="mix-music" type="range" min="0" max="100" step="1"></div><section id="playlist" aria-label="元旦樂曲清單">
  <div class="songHeading"><label for="songPick">元旦樂曲清單</label><span id="songState" role="status"></span></div>
  <div class="songChoice">
@@ -1026,7 +1026,8 @@ document.getElementById('view').addEventListener('webglcontextlost',()=>fail('�
 <dialog id="releaseNotes" aria-labelledby="releaseHeading">
 <header><div>雲遊山境 · 試玩版<h2 id="releaseHeading">更新紀錄</h2></div>
 <button type="button" id="releaseDismiss" aria-label="關閉更新紀錄" autofocus><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
-<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.59</b><small>目前版本</small><time datetime="2027-01-01">2027/01/01</time></div><h3>迎啟橋入口動線</h3><p>入口導覽員移到右側欄杆旁，讓出橋中央的通道。靠近時仍可聽取導覽。</p></li>
+<ol tabindex="0" aria-label="由新到舊的版本紀錄"><li><div><b>v5.7.60</b><small>目前版本</small><time datetime="2027-01-01">2027/01/01</time></div><h3>白陽廣場</h3><p>廣場兩側恢復通行，園區回到自然天氣。想重溫聖誕祝福，可到景點地圖開啟「聖誕許願牆」。</p></li>
+<li><div><b>v5.7.59</b><time datetime="2027-01-01">2027/01/01</time></div><h3>迎啟橋入口動線</h3><p>入口導覽員移到右側欄杆旁，讓出橋中央的通道。靠近時仍可聽取導覽。</p></li>
 <li><div><b>v5.7.58</b><time datetime="2027-01-01">2027/01/01</time></div><h3>迎啟橋與白陽廣場</h3><p>撤下萬國旗、掛線與旗桿，保留元旦配樂和祈願天燈。</p></li>
 <li><div><b>v5.7.57</b><time datetime="2027-01-01">2027/01/01</time></div><h3>萬國旗迎新年</h3><p>迎啟橋與白陽廣場換上隨風飄動的萬國小國旗。元旦配樂《山園新年》和《晨曦花園之光》由 ElevenLabs 生成，可單曲循環或輪播。</p></li>
 <li><div><b>v5.7.56</b><time datetime="2027-01-01">2027/01/01</time></div><h3>暫停自動煙火秀</h3><p>白陽廣場與虛擬旅伴暫停自動施放煙火。訪客仍可手動放煙火，附近的旅人也能看見。</p></li>
